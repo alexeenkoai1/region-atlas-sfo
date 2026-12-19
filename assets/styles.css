@@ -483,3 +483,4 @@ body{font-size:18px}.top{gap:11px}.top .brand{font-size:21px}.top .primary{min-h
 @media(max-width:670px){.park-grid{grid-template-columns:repeat(8,minmax(0,1fr));gap:7px}.park-grid button{font-size:15px;aspect-ratio:1}.pkey{font-size:16px;gap:10px 16px}.pkey i{width:16px;height:16px}}
 @media(max-width:420px){.park-grid{grid-template-columns:repeat(7,minmax(0,1fr))}}
 
+.paper .year-note{max-width:84ch;color:var(--muted);font-size:17px;margin:6px 0 23px}.paper .year-note::first-line{color:var(--ink)}

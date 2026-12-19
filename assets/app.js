@@ -32,7 +32,7 @@ const sourceList=i=>`<ol class="sources">${D[i].sources.map((v,j)=>`<li data-fil
 const sourceEnd=i=>`<details class="refs"><summary>Источники работы <span>${D[i].sources.length}</span>${ic('caret')}</summary>${sourceList(i)}</details><div class="after"><a href="#/">${ic('back')} Все работы</a>${downloads(i)}${i<5?`<a href="${artlink(i+1)}">${titles[i+1]} ${ic('arrow')}</a>`:'<a href="#/show/1">К защите '+ic('arrow')+'</a>'}</div>`
 const paper=(i,lead,body,title=titles[i])=>`<article class="wrap paper"><div class="crumb"><a href="#/">${ic('back',17)} Все работы</a><span> / </span>Работа ${I(i)}<div class="spacer"></div><button class="see-sources" data-act="sources">${ic("book",18)} Источники</button>${downloads(i)}</div><h1>${title}</h1><p class="lead">${lead}</p>${body}${sourceEnd(i)}</article>`
 const sortedKeys=['24','38','70','55','22','04','17','19','42','54']
-const state={home:'54',hy:2024,reg:'54',year:2024,ind:7,fy:2024,tree:0,gantt:0,forms:[3,4],slide:1}
+const state={yearNote:'',home:'54',hy:2024,reg:'54',year:2024,ind:7,fy:2024,tree:0,gantt:0,forms:[3,4],slide:1}
 const precise=v=>num(v,((v!==1&&Math.abs(v-1)<.00051)||(v>0&&v<.0005))?5:3)
 const tone=n=>n<2?'#b4e5cf':n<4?'#6dc8a8':n<6?'#209579':'#006455'
 const gt=n=>n===1?'отрасль':n>=2&&n<=4?'отрасли':'отраслей'
@@ -81,7 +81,7 @@ function regionBody(){
  const {reg:k,year:y,ind:i}=state,r=A[y].rows[k],u=A[y].rows.RU,labels=A[y].labels
  const inputs=`<div class="controls">${pick('Территория',pickerRegs,k,'reg')}${pick('Отрасль',labels.map((v,j)=>[j,letter(j)+' · '+v]),i,'ind','grow')}${seg(years,y,'year')}</div>`
  const col=(val)=>`<td class="${val>1?'positive':''}">${num(val,4)}</td>`
- return `${inputs}${explain(y,k,i)}
+ return `${inputs}${state.yearNote?`<p class="year-note" role="status">${esc(state.yearNote)}</p>`:""}${explain(y,k,i)}
  <section class="textblock"><h2>${nameReg(k)} в ${y} году</h2><p>${y===2024?A.conclusions[k]:`Число отраслей, где оба коэффициента выше единицы, — ${r.joint.length}. ВРП на жителя составил ${num(r.pc,1)} руб. В среднем по стране он был равен ${num(u.pc,1)} руб.`} ${cite(4,y===2024?[0,1,2]:[4,1,5])}</p></section>
  <div class="table-wrap"><table class="numbers sector"><caption>Сравнение с Россией по разделам ${y===2024?'ОКВЭД 2':'ОКВЭД-2007'}. Выберите строку, чтобы увидеть расчёт.</caption><thead><tr><th>Отрасль</th><th>ВДС, млн руб.</th><th>Доля, %</th><th>По РФ, %</th><th>Кл</th><th>Кдп</th></tr></thead><tbody>${labels.map((label,j)=>`<tr class="${i===j?'selrow':''}" data-row="${j}"><th><button data-act="row" data-v="${j}"><span>${letter(j)}</span>${esc(label)}</button></th><td>${num(r.v[j]/1000,1)}</td><td>${num(r.share[j])}</td><td>${num(u.share[j])}</td>${col(r.coeff[j][0])}${col(r.coeff[j][1])}</tr>`).join('')}</tbody></table></div>
  <div class="table-note">Жирным выделены значения строго выше 1. Численность населения — ${num(r.pop,0)} чел. ВРП — ${num(r.grp/1000,1)} млн руб. ${cite(4,y===2024?[0,1]:[4,1])}</div>
@@ -137,13 +137,13 @@ function formBody(){
 }
 function parkProof(){
  const parks=D[5].parks
- return `<section class="parks"><h2>Почему 69 карточек не означают 69 работающих технопарков</h2><p>В сводном реестре ГИСП от 19 декабря 2026 года вместе учтены промышленные технопарки и технопарки в сфере высоких технологий. Каждая ячейка ниже соответствует одной карточке в порядке выгрузки. ${cite(5,[19])}</p>
+ return `<section class="parks"><h2>Почему 69 карточек не означают 69 работающих технопарков</h2><p>В сводном реестре ГИСП от 19 декабря 2026 года вместе учтены промышленные технопарки и технопарки в сфере высоких технологий. Каждая ячейка ниже соответствует одной карточке в порядке выгрузки. ${cite(5,[22])}</p>
  <div class="pkey"><span><i class="live"></i><b>35</b> действуют</span><span><i class="planned"></i><b>33</b> создаются</span><span><i class="unknown"></i><b>1</b> без статуса</span></div>
  <div class="park-grid" aria-label="Статус технопарков по номерам карточек">${parks.map(([n,pg,t])=>`<button aria-label="Карточка ${n}, ${t==='нет'?'статус не указан':t}" title="Карточка ${n}, с. ${pg}" data-act="park" data-v="${n-1}" class="${t==='нет'?'unknown':t==='Действует'?'live':'planned'}" aria-pressed="${n===66}">${n}</button>`).join('')}</div>
  <div class="park-info"><p id="park-status" aria-live="polite">Карточка № 66, с. 131. В поле «Статус парка» нет значения.</p><a class="btn light" href="files/gisp-check.csv" download>${ic('download')} Проверка трёх реестров</a></div>
- <p class="small">В CSV даны номера карточек и страницы в трёх выгрузках ГИСП за одну дату. При обновлении реестра нумерация может измениться. ${cite(5,[13,16,19])}</p></section>`
+ <p class="small">В CSV даны номера карточек и страницы в трёх выгрузках ГИСП за одну дату. При обновлении реестра нумерация может измениться. ${cite(5,[20,21,22])}</p></section>`
 }
-function supportPage(){return paper(5,'В одной форме развития важен статус территории, в другой — условия для размещения производства или кооперация поставщиков. От статуса получателя зависит, какую поддержку он вправе оформить.',`<h2>Сравнение двух форм</h2><p>Выберите две формы из семи. У каждого количества указаны дата и границы учёта.</p><div id="interactive">${formBody()}</div>${parkProof()}<section class="textblock"><h2>Как совместить инструменты в Новосибирской области</h2><p>${esc(D[5].conclusion)} ${cite(5,[27,15,11,29])}</p><p>Одного статуса площадки недостаточно, чтобы предприятие автоматически получило все перечисленные льготы. Перед расчётом необходимо проверить вид деятельности, статус резидента, срок и норму конкретного региона.</p></section><h2>Все семь форм</h2><div class="table-wrap"><table class="forms-all"><thead><tr><th>Форма</th><th>Количество и охват</th><th>Ссылки</th></tr></thead><tbody>${D[5].rows.map((r,j)=>`<tr><th><button data-act="openform" data-v="${j}">${r.name} ${ic('up',17)}</button></th><td>${esc(r.count)}</td><td>${cite(5,r.refs)}</td></tr>`).join('')}</tbody></table></div>`)}
+function supportPage(){return paper(5,'В одной форме развития важен статус территории, в другой — условия для размещения производства или кооперация поставщиков. От статуса получателя зависит, какую поддержку он вправе оформить.',`<h2>Сравнение двух форм</h2><p>Выберите две формы из семи. У каждого количества указаны дата и границы учёта.</p><div id="interactive">${formBody()}</div>${parkProof()}<section class="textblock"><h2>Как совместить инструменты в Новосибирской области</h2><p>${esc(D[5].conclusion)} ${cite(5,[8,13,19,29])}</p><p>Одного статуса площадки недостаточно, чтобы предприятие автоматически получило все перечисленные льготы. Перед расчётом необходимо проверить вид деятельности, статус резидента, срок и норму конкретного региона.</p></section><h2>Все семь форм</h2><div class="table-wrap"><table class="forms-all"><thead><tr><th>Форма</th><th>Количество и охват</th><th>Ссылки</th></tr></thead><tbody>${D[5].rows.map((r,j)=>`<tr><th><button data-act="openform" data-v="${j}">${r.name} ${ic('up',17)}</button></th><td>${esc(r.count)}</td><td>${cite(5,r.refs)}</td></tr>`).join('')}</tbody></table></div>`)}
 function filesPage(){return `<div class="wrap paper"><h1>Файлы работ</h1><p class="lead">В Excel можно проследить формулы и проверить исходные числа. Схема дерева и сравнительная таблица открываются в Word. Для чтения у каждой работы есть PDF.</p><div class="filelist">${titles.slice(1).map((t,j)=>`<div><a href="${artlink(j+1)}"><span class="ix">${I(j+1)}</span>${t}</a>${downloads(j+1)}</div>`).join('')}</div><a class="btn primary" download href="files/atlas.zip">${ic('download')} Скачать все работы в ZIP</a><section><h2>Исходные данные для проверки</h2><p>В каждой строке есть территория, отрасль, абсолютные суммы, численность населения, две оценки доли и оба рассчитанных коэффициента. Для сравнения регионов СФО взяты десять субъектов одного состава.</p>
  <div class="csv-row">${[2005,2024].map(y=>`<a class="btn light" href="files/rosstat-${y}.csv" download>${ic('download',18)} Росстат, ${y} год</a>`).join('')}<a class="btn light" href="files/gisp-check.csv" download>${ic("download",18)} Реестры ГИСП</a><a class="btn light" href="files/sources.csv" download>${ic("download",18)} Все источники</a></div></section></div>`}
 function sourcesPage(){return `<div class="wrap paper"><h1>Источники и методика</h1><p class="lead">У каждой работы своя нумерация ссылок. Цифры за 2005 и 2024 годы относятся к выбранным годам наблюдения. Даты обновления рядов указаны по паспортам ЕМИСС.</p>
@@ -164,7 +164,7 @@ function deck(slide){
  'К 31 декабря 2030 года два внешних заказчика должны подтвердить приёмку как минимум трёх новых ЭПР-спектрометров на 9 ГГц. Существующие приборы в эту цель не входят.'],
  ['Как довести разработку до серии?','Условный маршрут для Новосибирской области',
  `<div class="flow">${[['Технопарк','Доработка и испытания'],['Кластер','Поставщики компонентов'],['Промышленный парк','Площадка для сборки']].map(([t,q])=>`<div><strong>${t}</strong><span>${q}</span></div>`).join(ic('arrow',34))}</div>`,
- 'На каждом этапе нужен свой ресурс. Право на льготы проверяют отдельно для конкретной площадки, вида деятельности и получателя.'],
+ 'Технопарк, кластер и промышленный парк можно сочетать в одном проекте. Право на льготы проверяют отдельно для конкретной площадки, вида деятельности и получателя.'],
  ['Какие документы обновляют через шесть лет?','Условная стратегия Новосибирской области · 2027–2038 годы',
  `<div class="flow years">${[[2026,'Разработка'],[2027,'Начало действия'],[2032,'Новый цикл прогнозов'],[2033,'Новый период']].map(([t,q])=>`<div><strong>${t}</strong><span>${q}</span></div>`).join(ic('arrow',25))}</div>`,
  'В 2032 году готовят следующие долгосрочные прогнозы на 2033–2044 годы. Решение о корректировке самой стратегии принимают отдельно.'],
@@ -185,7 +185,7 @@ function render(){
  if(!show&&document.fullscreenElement)document.exitFullscreen().catch(()=>{})
  if(!show)shared(page)
  if(page==='regions'){
-  state.reg=valid(p,A.keys.slice(1),'54');state.year=valid(+q,[2005,2024],2024)
+  state.yearNote='';state.reg=valid(p,A.keys.slice(1),'54');state.year=valid(+q,[2005,2024],2024)
   state.ind=clip(r,A[state.year].labels.length-1,7)
  }
  if(page==='tree')state.tree=clip(p,3)
@@ -217,8 +217,10 @@ function selectAction(act,v,el){
   if(act==='reg')state.reg=v
   else if(act==='year'){
    if(state.year!==+v){const match=A.groups.find(g=>state.year===2005?g[1].includes(state.ind):g[2]===state.ind)
-    state.year=+v;state.ind=match?(state.year===2005?match[1][0]:match[2]):(state.year===2005?3:2)}
-  }else state.ind=+v
+    const was=A[state.year].labels[state.ind],near=state.year===2024?{3:4,4:4,7:8,9:8,10:9,11:10,12:10,13:10,17:14,18:14}:{4:3,8:7,9:10,10:11,14:18}
+    state.year=+v;state.ind=match?(state.year===2005?match[1][0]:match[2]):(near[state.ind]??0)
+    state.yearNote=match&&match[1].length===1?'':match?'В 2005 году сельское хозяйство и рыболовство учитывались раздельно. Для сравнения ниже они объединены.':'Классификатор изменился. Вместо раздела «'+was+'» открыт близкий по смыслу раздел «'+A[state.year].labels[state.ind]+'». Их значения напрямую несопоставимы.'}
+  }else{state.ind=+v;state.yearNote=''}
   fn=regionBody;hash='regions/'+state.reg+'/'+state.year+'/'+state.ind;break
  case 'tree':state.tree=+v;fn=treeBody;hash='tree/'+v;break
  case 'gantt':state.gantt=+v;fn=ganttBody;hash='calendar/'+v;break
