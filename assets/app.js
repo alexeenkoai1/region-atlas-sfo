@@ -38,16 +38,17 @@ const briefs=[null,
  {task:'Сопоставить прогноз Минэкономразвития с фактом за 2014 и 2024 годы по пяти показателям.',answer:'В 2014 году прогноз роста оказался точнее. Средняя абсолютная ошибка по темпам роста ВВП, промышленности и сельского хозяйства составила 1,57 процентного пункта против 3,40 в 2024 году.',read:'Прогноз и факт',proof:'Проверить ошибку',seen:'forecast-check',print:3},
  {task:'Обосновать проблему технологического суверенитета на примере Новосибирской области и разложить цель на задачи и мероприятия.',answer:'Предлагаем к концу 2030 года изготовить в области минимум три новых спектрометра, передать их хотя бы двум внешним заказчикам и провести первое обслуживание каждого прибора.',read:'Схема и веса',proof:'Проверить результат',seen:'acceptance',print:2},
  {task:'Показать, в каком порядке регион разрабатывает документы и когда их нужно обновлять.',answer:'По условию стратегия действует с 2027 года. Документы для неё готовят в 2026-м. Через шесть лет, в 2032 году, наступает срок подготовки следующих долгосрочных прогнозов.',read:'Открыть график',proof:'Почему 2032 год',seen:'calendar-check',print:2},
- {task:'Определить специализацию округа и десяти регионов по двум коэффициентам за 2024 год. Сравнить с 2005 годом.',answer:'В 2024 году по всему округу только энергетика и образование превысили средний уровень России по обоим критериям — доле в экономике и добавленной стоимости на жителя.',read:'Посмотреть расчёт',proof:'Сравнить годы',seen:'changes',print:4},
+ {task:'Определить специализацию округа и десяти регионов по двум коэффициентам за 2024 год. Сравнить с 2005 годом.',answer:'По формуле с занятия в 2024 году выделяются образование, энергетика и строительство. При сравнении по сумме ВРП регионов оба порога проходят образование и энергетика. Разницу объясняет российская база расчёта.',read:'Посмотреть расчёт',proof:'Сравнить годы',seen:'changes',print:4},
  {task:'Сравнить формы развития регионов, число объектов, условия поддержки и конкретные налоговые льготы.',answer:'На примере семи форм видно, как разделить работу. В технопарке можно испытать прибор, у участников кластера заказать детали, а в промышленном парке разместить сборку.',read:'Сравнить формы',proof:'Пример по области',seen:'local-parks',print:3}]
 function readingHead(i){
  const t=briefs[i]
  return `<div class="summary-pair"><p class="assignment"><b>Задание</b>${t.task}</p><p class="answer"><b>Короткий ответ</b>${t.answer}</p></div>
- <nav class="reading-nav" aria-label="По работе"><button data-jump="interactive">${t.read}${ic('down',17)}</button><button data-jump="${t.seen}">${t.proof}${ic('down',17)}</button>${i===5?`<button data-jump="park-limit">Расчёт субсидии${ic('down',17)}</button>`:''}<a class="seminar-link" href="#/presentations/${i}/1">Презентация ${ic('play',16)}</a><a class="seminar-link" href="#/seminar/${i}">Вопросы (${D[i].questions.length}) ${ic('arrow',17)}</a><a href="files/${I(i)}.pdf#page=${t.print}" class="read-pdf" target="_blank" rel="noopener">Читать работу ${ic('up',17)}</a></nav>`
+ <nav class="reading-nav" aria-label="По работе"><button data-jump="interactive">${t.read}${ic('down',17)}</button><button data-jump="${t.seen}">${t.proof}${ic('down',17)}</button>${i===4?`<button data-jump="national">Формула с занятия${ic('down',17)}</button>`:''}${i===5?`<button data-jump="park-limit">Расчёт субсидии${ic('down',17)}</button>`:''}<a class="seminar-link" href="#/presentations/${i}/1">Презентация ${ic('play',16)}</a><a class="seminar-link" href="#/seminar/${i}">Вопросы (${D[i].questions.length}) ${ic('arrow',17)}</a><a href="files/${I(i)}.pdf#page=${t.print}" class="read-pdf" target="_blank" rel="noopener">Читать работу ${ic('up',17)}</a></nav>`
 }
 const atPage=(i,j,pg,label)=>link({...D[i].sources[j],url:D[i].sources[j].url.split('#')[0]+'#page='+pg},label)
 const docType=u=>u.includes('/gisip/reg_')||/\.pdf(?:$|[#?])|\/file\/pdf|sozd\.duma\.gov\.ru\/download/.test(u)&&!D[1].sources.slice(15,17).some(v=>v.url===u)?'Документ':/\.xlsx?|\.rtf|sozd\.duma\.gov\.ru\/download/.test(u)?'Скачать файл':/fedstat\.ru/.test(u)?'Таблица ЕМИСС':/\/api\/Documents/.test(u)?'Выгрузка с портала':'Перейти к источнику'
 function detailsFor(i,j){
+ if(i===4&&D[i].sources[j]?.loc)return D[i].sources[j].loc
  if(i===1)return D[1].locations[j]||''
  return ({
  '2-3':'Откройте страницу 20 файла. В ней объяснено, что означает национальный контроль над технологиями.',
@@ -232,17 +233,43 @@ function explain(y,k,i){
  <p>${k==='SF'?'Итог округа собран из сумм десяти регионов. ':''}Доли в готовой таблице структуры ВРП опубликованы с одним десятичным знаком. Для коэффициентов использованы абсолютные суммы, чтобы не потерять точность. Расхождение с опубликованной долей по выбранной территории составляет ${num(Math.abs(r.diff[i]),3)} п. п.</p>
  <a href="files/rosstat-${y}.csv" class="btn light" download>${ic('download')} Данные Росстата и расчёт за ${y} год</a></details>`
 }
+// Сопоставление по формуле учебного слайда. Суммы ВДС и ВВП хранятся в тыс. руб.
+function nationalComparison(){
+ const metrics=(year,indices)=>{
+  const nat=A.national[year],rows=A[year].rows,district=rows.SF
+  const total=list=>indices.reduce((s,j)=>s+list[j],0)
+  const region=total(district.v),country=total(nat.v)
+  return [(region/district.grp)/(country/nat.gdp),(region/country)/(district.pop/rows.RU.pop)]
+ }
+ const matched=new Map(A.groups.map(([,before,now])=>[now,before]))
+ const list=A[2024].labels.slice(0,19).map((label,j)=>({label,j,now:metrics(2024,[j]),before:matched.has(j)?metrics(2005,matched.get(j)):null}))
+ list.sort((a,b)=>Math.min(...b.now)-Math.min(...a.now))
+ const pair=items=>items?items.map(n=>`<td>${num(n,4)}</td>`).join(''):'<td>—</td><td>—</td>'
+ const row=({j,label,now,before})=>`<tr><th scope="row">${letter(j)} · ${esc(label)}</th>${pair(before)}${pair(now)}<td>${Math.min(...now)>1?'<strong>Да</strong>':'Нет'}</td></tr>`
+ const table=(items,msg)=>`<div class="table-wrap"><table class="numbers" data-national><caption>${msg}</caption><thead><tr><th>Отрасль СФО</th><th>Кл 2005</th><th>Кдп 2005</th><th>Кл 2024</th><th>Кдп 2024</th><th>Оба &gt; 1 в 2024 г.</th></tr></thead><tbody>${items.map(row).join('')}</tbody></table></div>`
+ return `<section class="textblock" id="national"><h2>Почему по формуле со слайда получаются три отрасли</h2>
+ <p>Здесь сравниваем весь Сибирский федеральный округ со страной. В формуле с занятия долю отрасли в ВРП округа делим на её долю в ВВП России. Для расчёта на жителя берём добавленную стоимость отрасли из национальных счетов Росстата. ${cite(4,[0,1,13,16])}</p>
+ ${table(list.slice(0,6),'Шесть отраслей с наибольшим Кдп за 2024 год. Россия = 1.')}
+ <p><strong>В 2024 году оба критерия выполнили образование, энергетика и строительство.</strong> Ближе всех к порогу обрабатывающие производства. До единицы не хватает 0,0041 по Кдп. Следом идут добыча полезных ископаемых и сельское, лесное хозяйство с рыболовством.</p>
+ <p>В строительстве ВДС по России составляет 9 345,76 млрд рублей в национальных счетах и 10 471,33 млрд при суммировании данных субъектов. С первой базой Кдп равен 1,0447, со второй — 0,9324. Именно смена отраслевой суммы меняет отбор. Замена только ВРП на ВВП влияет лишь на Кл.</p>
+ <details class="refs"><summary>Остальные 13 отраслей и сравнение с 2005 годом ${ic('caret')}</summary>
+ ${table(list.slice(6),'Остальные отрасли в порядке убывания Кдп за 2024 год.')}
+ <p>Прочерк означает, что прямого соответствия нет. Например, в 2005 году энергетика включала водоснабжение. Сельское хозяйство и рыболовство для сравнения объединили по суммам ВДС.</p>
+ <p>В 2005 году оба порога прошли пять из 15 разделов, в 2024 году — три из 19. У классификаторов разный состав. Если сравнивать только девять близких групп, останутся четыре в 2005 году и две в 2024 году. В образовании оба показателя выше единицы в каждом году. В строительстве показатель на жителя вырос с 0,7004 до 1,0447. ${cite(4,[1,4,14,15,17])}</p></details>
+ <p class="small">ВРП оценивается в основных ценах. ВВП в рыночных ценах включает чистые налоги на продукты. Для сравнения в единых ценах в основной таблице сохранён расчёт по сумме ВРП регионов. ${workPage(4,17,'Сравнить две методики на с. 17')}</p></section>`
+}
 function regionBody(){
  const {reg:k,year:y,ind:i}=state,r=A[y].rows[k],u=A[y].rows.RU,labels=A[y].labels
  const inputs=`<div class="controls">${pick('Территория',pickerRegs,k,'reg')}${pick('Отрасль',labels.map((v,j)=>[j,letter(j)+' · '+v]),i,'ind','grow')}${seg(years,y,'year')}</div>`
  const col=(val)=>`<td class="${val>1?'positive':''}">${num(val,4)}</td>`
  return `<div class="start-calc"><p>Среднее по России принято за 1. Сравните долю отрасли в экономике и добавленную стоимость на жителя.</p><div class="expick"><span>Новосибирская область, 2024 год</span><button data-example="6" aria-pressed="${k==='54'&&i===6&&y===2024}">Торговля</button><button data-example="7" aria-pressed="${k==='54'&&i===7&&y===2024}">Транспорт</button></div></div>${inputs}${state.yearNote?`<p class="year-note" role="status">${esc(state.yearNote)}</p>`:""}${explain(y,k,i)}${crosscheck(y,k,i)}
  <section class="textblock"><h2>${nameReg(k)} в ${y} году</h2><p>${y===2024?A.conclusions[k]:`Число отраслей, где оба коэффициента выше единицы, — ${r.joint.length}. ВРП на жителя составил ${num(r.pc,1)} руб. В среднем по стране он был равен ${num(u.pc,1)} руб.`} ${cite(4,y===2024?[0,1,2]:[4,1,5])}</p></section>
- <div class="table-wrap"><table class="numbers sector"><caption>Сравнение с Россией по разделам ${y===2024?'ОКВЭД 2':'ОКВЭД-2007'}. Выберите строку, чтобы увидеть расчёт.</caption><thead><tr><th>Отрасль</th><th>ВДС, млн руб.</th><th>Доля, %</th><th>По РФ, %</th><th>Кл</th><th>Кдп</th></tr></thead><tbody>${labels.map((label,j)=>`<tr class="${i===j?'selrow':''}" data-row="${j}"><th><button data-act="row" data-v="${j}"><span>${letter(j)}</span>${esc(label)}</button></th><td>${num(r.v[j]/1000,1)}</td><td>${num(r.share[j])}</td><td>${num(u.share[j])}</td>${col(r.coeff[j][0])}${col(r.coeff[j][1])}</tr>`).join('')}</tbody></table></div>
+ <div class="table-wrap"><table class="numbers sector"><caption>База по России — сумма ВРП регионов. Сравнение по разделам ${y===2024?'ОКВЭД 2':'ОКВЭД-2007'}. Выберите строку, чтобы увидеть расчёт.</caption><thead><tr><th>Отрасль</th><th>ВДС, млн руб.</th><th>Доля, %</th><th>По РФ, %</th><th>Кл</th><th>Кдп</th></tr></thead><tbody>${labels.map((label,j)=>`<tr class="${i===j?'selrow':''}" data-row="${j}"><th><button data-act="row" data-v="${j}"><span>${letter(j)}</span>${esc(label)}</button></th><td>${num(r.v[j]/1000,1)}</td><td>${num(r.share[j])}</td><td>${num(u.share[j])}</td>${col(r.coeff[j][0])}${col(r.coeff[j][1])}</tr>`).join('')}</tbody></table></div>
  <div class="table-note">Жирным выделены значения строго выше 1. Численность населения — ${num(r.pop,0)} чел. ВРП — ${num(r.grp/1000,1)} млн руб. ${cite(4,y===2024?[0,1]:[4,1])}</div>
- <section id="changes"><h2>Что изменилось с 2005 года</h2><p>В таблице сопоставлены девять групп для выбранной территории. У каждого года своя общероссийская база. ${cite(4,[0,1,4,7])}</p>
+ <section id="changes"><h2>Что изменилось с 2005 года</h2><p>В таблице сопоставлены девять групп для выбранной территории. За каждый год берём сумму ВРП российских регионов. ${cite(4,[0,1,4,7])}</p>
  <div class="table-wrap"><table class="numbers"><thead><tr><th>Группа</th><th>Кл 2005</th><th>Кл 2024</th><th>Изменение</th><th>Кдп 2005</th><th>Кдп 2024</th><th>Изменение</th></tr></thead><tbody>${A.groups.map(([t],j)=>`<tr><th>${t}</th>${[0,1].map(n=>{const f=A[2005].rows[k].cmp[j][n],v=A[2024].rows[k].cmp[j][n];return `<td>${num(f,3)}</td><td>${num(v,3)}</td><td>${signed(v-f,3)}</td>`}).join('')}</tr>`).join('')}</tbody></table></div></section>
- <section class="textblock"><h2>Что видно в целом по СФО</h2>${A.insights.map(t=>`<p>${t}</p>`).join('')}<p>В Новосибирской области в 2024 году на одного жителя пришлось 70,7 % средней по стране добавленной стоимости обрабатывающих производств. При этом по сравнению с 2023 годом физический объём добавленной стоимости отрасли вырос на 9,4 %. Статистику роста можно проверить в ${link(D[4].sources[7],'таблице Росстата, лист «1. 2024», E87')}. Первый показатель сравнивает область со страной, второй — с прошлым годом. Чтобы решить, поддерживать ли местное приборостроение, нужно проверить конкретную технологию и спрос на неё. <a href="#/tree">Такой пример разобран в дереве целей.</a></p></section>
+ ${nationalComparison()}
+ <section class="textblock"><h2>Что видно по сумме ВРП регионов</h2>${A.insights.map(t=>`<p>${t}</p>`).join('')}<p>В Новосибирской области в 2024 году на одного жителя пришлось 70,7 % средней по стране добавленной стоимости обрабатывающих производств. При этом по сравнению с 2023 годом физический объём добавленной стоимости отрасли вырос на 9,4 %. Статистику роста можно проверить в ${link(D[4].sources[7],'таблице Росстата, лист «1. 2024», E87')}. Первый показатель сравнивает область со страной, второй — с прошлым годом. Чтобы решить, поддерживать ли местное приборостроение, нужно проверить конкретную технологию и спрос на неё. <a href="#/tree">Такой пример разобран в дереве целей.</a></p></section>
  <details class="refs"><summary>Сопоставимость данных и границы расчёта ${ic('caret')}</summary><div class="textblock">${A.notes.map(t=>`<p>${t}</p>`).join('')}<p>Для СФО в исходном ряду населения за 2005 год указан прежний состав округа. Расчёт по десяти субъектам дал 103 308,6 руб. ВРП на жителя, столько же, сколько в пересчитанном сборнике Росстата. ${cite(4,[1,6,8,9,10])}</p></div></details>`
 }
 function regionPage(){return paper(4,`<div id="interactive">${regionBody()}</div>`)}
@@ -429,14 +456,14 @@ function filesPage(){return `<div class="wrap paper"><h1>Файлы работ</
 function sourcesPage(){return `<div class="wrap paper"><h1>Источники и методика</h1><p class="lead">В списке ${D.slice(1).reduce((a,t)=>a+t.sources.length,0)} позиций. Номера совпадают со списками в работах. Выберите задание или найдите таблицу, ведомство, номер закона. Название открывает первоисточник.</p>
  <div class="source-download"><a class="btn light" href="files/sources.csv" download>${ic('download')} Скачать реестр источников</a><a href="#/regions/54/2024/7">Пример проверки расчёта ${ic('arrow',18)}</a></div><label class="search">${ic('search',23)}<input type="search" placeholder="Например, Росстат или 172-ФЗ" aria-label="Найти источник"></label><div class="case-pick filter-work" aria-label="Отбор по заданию">${['Прогноз','Дерево целей','График','Регионы','Меры поддержки'].map((l,i)=>`<button aria-pressed="false" data-filterwork="${i+1}">${I(i+1)} · ${l}</button>`).join('')}</div><p class="small" id="matches" aria-live="polite"></p>
  ${titles.slice(1).map((t,j)=>`<section class="srcblock" data-work="${j+1}"><h2><a href="${artlink(j+1)}">${I(j+1)}. ${t} ${ic('arrow',22)}</a></h2>${sourceList(j+1)}</section>`).join('')}
- <section class="textblock"><h2>Карта и оформление</h2><p>Границы десяти регионов упрощены для показа. Источник геометрии — <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© участники OpenStreetMap, ODbL</a>, GIS-Lab, <a href="https://github.com/codeforgermany/click_that_hood/blob/main/public/data/russia.geojson" target="_blank" rel="noopener">Click That ’Hood</a>. <a href="assets/map-license.txt">Лицензия проекта</a>. Значения на карте рассчитаны по данным Росстата.</p><p>Шрифт Google Sans с кириллицей. <a href="assets/OFL.txt">Лицензия на шрифт</a>. Данные и правовые источники проверены 20 декабря 2026 года.</p></section></div>`}
+ <section class="textblock"><h2>Карта и оформление</h2><p>Границы десяти регионов упрощены для показа. Источник геометрии — <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© участники OpenStreetMap, ODbL</a>, GIS-Lab, <a href="https://github.com/codeforgermany/click_that_hood/blob/main/public/data/russia.geojson" target="_blank" rel="noopener">Click That ’Hood</a>. <a href="assets/map-license.txt">Лицензия проекта</a>. Значения на карте рассчитаны по данным Росстата.</p><p>Шрифт Google Sans с кириллицей. <a href="assets/OFL.txt">Лицензия на шрифт</a>. Данные и правовые источники проверены 20–21 декабря 2026 года.</p></section></div>`}
 
 
 const showOrder=[1,2,3,4,5]
 function deck(slide){
  const id=showOrder[slide-1]
  const [title,sub,visual,tail]=[
- ['Почему у торговли и транспорта разные результаты?','Новосибирская область · 2024 год · Россия = 1',
+ ['Почему у торговли и транспорта разные результаты?','Новосибирская область · 2024 год · База по России — сумма ВРП',
  `<div class="duo">${[6,7].map(i=>`<div><h2>${i===6?'Торговля и ремонт':'Транспорт и хранение'}</h2>${A[2024].rows['54'].coeff[i].map((v,j)=>`<div class="brow"><span>${j===0?'Кл':'Кдп'}</span><div class="track"><i style="width:${v*55}%"></i><b style="left:55%"></b></div><strong>${num(v,3)}</strong></div>`).join('')}</div>`).join('')}</div>`,
  'Доля торговли в экономике области выше, чем по России, а добавленная стоимость на жителя ниже. У транспорта оба коэффициента выше единицы.'],
  ['Как выпустить первую партию приборов?','Новосибирская область · Проект на 2027–2030 годы',
@@ -663,6 +690,7 @@ function motionAtRoute(page,prev,lastSlide){
  }else if(prev&&prev!==page){
   displayMotion(m.firstElementChild,9,false,305)
  }
+ if(page==='regions'&&route()[4]==='national')requestAnimationFrame(()=>goToBlock($('#national')))
  if(page==='support'&&route()[3]==='limit')requestAnimationFrame(()=>goToBlock($('#park-limit')))
  if(page==='support'&&route()[3]==='acts')requestAnimationFrame(()=>goToBlock($('#acts')))
 }

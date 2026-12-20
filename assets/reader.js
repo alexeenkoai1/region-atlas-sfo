@@ -637,7 +637,7 @@ window.atlasReader=(()=>{
   ['В каком году прогноз оказался точнее?','Прогноз Минэкономразвития на 2014 год оказался точнее. В 2024 году средняя ошибка по трём показателям роста была более чем вдвое выше.'],
   ['Как наладить выпуск спектрометров?','К концу 2030 года предлагаем выпустить в Новосибирской области опытную партию импульсных ЭПР-спектрометров на 9 ГГц. Цель достигнута, если выполнены все три условия.'],
   ['Когда области обновлять прогнозы?','В нашем учебном графике Новосибирская область начнёт готовить следующие долгосрочные прогнозы в 2032 году. Отсчёт идёт с года разработки документов.'],
-  ['В чём специализация Сибири?','В 2024 году в Сибирском федеральном округе выделялись энергетика и образование. У обеих отраслей доля в экономике и добавленная стоимость на жителя были выше, чем в среднем по России.'],
+  ['В чём специализация Сибири?','При сравнении по сумме ВРП регионов в 2024 году выделяются энергетика и образование. По формуле с занятия, где используются ВВП и национальная ВДС, порог проходит ещё и строительство.'],
   ['Где работают резиденты индустриальных парков?','В реестре Минпромторга мы нашли 75 записей о резидентах четырёх парков Новосибирской области. На площадки за пределами Новосибирска приходится пятая часть записей.']
  ]
  const deckUrl=(b,p)=>'#/presentations/'+b+'/'+p
@@ -676,7 +676,7 @@ window.atlasReader=(()=>{
   }else if(b===4){
    const parts=A[2024].rows.SF.coeff.slice(0,19)
    const counts=[parts.filter(([l,c])=>l>1&&c>1).length,parts.filter(([l,c])=>l>1&&c<=1).length,parts.filter(([l])=>l<=1).length]
-   graph=`<figure class="rr-sectors"><figcaption>Отбор по 19 отраслям СФО</figcaption>${['Выше по обоим критериям','Выше только доля в экономике','Доля не выше средней по России'].map((t,j)=>`<div class="rr-sector"><span>${t}</span><b>${counts[j]}</b><div aria-hidden="true">${'<i></i>'.repeat(counts[j])}</div></div>`).join('')}</figure>`
+   graph=`<figure class="rr-sectors"><figcaption>19 отраслей СФО по сумме ВРП</figcaption>${['Выше по обоим критериям','Выше только доля в экономике','Доля не выше средней по России'].map((t,j)=>`<div class="rr-sector"><span>${t}</span><b>${counts[j]}</b><div aria-hidden="true">${'<i></i>'.repeat(counts[j])}</div></div>`).join('')}</figure>`
   }else{
    graph=`<figure class="rr-park"><figcaption>Записи о резидентах парков</figcaption><div class="rr-matrix" aria-hidden="true">${'<i></i>'.repeat(75)}</div><div class="rr-key"><span>За пределами города</span><strong>15</strong><span>В Новосибирске</span><strong>60</strong></div></figure>`
   }
@@ -718,7 +718,7 @@ window.atlasReader=(()=>{
   case 32:return `<div class="rr-wide"><h1 id="rr-heading">${title}</h1>${prose(intro)}${numbers(rows,'rr-schedule',title)}${prose(note,'rr-note')}</div>`
   case 33:return scene(title,body,numbers(rows,'rr-terms',title),'rr-data')
   case 34:return scene(title,prose('В Новосибирской области долгосрочный прогноз уточнили меньше чем через три года после утверждения. Для этого не пришлось ждать очередного выпуска.')+prose(note,'rr-note'),timeLine([['Декабрь 2021 г.','Правительство области утвердило прогноз на 2022–2036 годы постановлением № 564-п.'],['6 августа 2024 г.','Область уточнила действующий прогноз постановлением № 371-п.']]),'rr-mint rr-real')
-  case 42:return scene(title,body,numbers(rows,'rr-amount rr-coeff',title),'rr-data')
+  case 42:return scene(title,prose('У десяти отраслей доля в экономике округа выше российской. Две из них также превышают средний уровень по добавленной стоимости на жителя. Здесь базой служит сумма ВРП.')+prose('Для строительства Кдп равен 0,9324 по региональным счетам и 1,0447 по национальным. Разница возникает из-за оценки ВДС отрасли по России.','rr-note')+`<p class="rr-note">${workPage(4,17,'Сравнить расчёты на с. 17')}</p>`,numbers([...rows,['Строительство','1,208','0,932','Нет']],'rr-amount rr-coeff',title),'rr-data')
   case 43:return scene(title,prose(side),chart(bars.cats,bars.vals,125,1,'Добавленная стоимость на жителя в 2024 году относительно уровня России',true),'rr-mint')
   case 44:return scene(title,body,numbers(rows,'rr-amount rr-past',title),'rr-data')
   case 52:return scene(title,body,numbers(rows,'rr-forms',title),'rr-data')
@@ -760,6 +760,7 @@ window.atlasReader=(()=>{
   return `<dialog class="rr-sources" aria-labelledby="rr-reference-title">
    <div class="rr-dialoghead"><h2 id="rr-reference-title">${ids.length?'Источники слайда':'Обоснование'}</h2><form method="dialog"><button class="round" aria-label="Закрыть" autofocus>${ic('close')}</button></form></div>
    <p>${esc(label)}</p><div class="rr-page">${workPage(b,page,'Открыть работу '+b+' на с. '+page)}</div>
+   ${b===4&&p<=2?`<div class="rr-note">${link(D[4].sources[13],'ВДС в национальных счетах Росстата, лист «1»')}&nbsp; ${workPage(4,17,'Оба расчёта на с. 17')}</div>`:''}
    ${ids.length?`<ol>${ids.map(n=>`<li value="${n}">${link(D[b].sources[n-1])}</li>`).join('')}</ol>`:prose('Условия, сроки и критерии проверки предложили авторы проекта. Их можно сверить с описанием мероприятия в работе.')}
    </dialog>`
  }
