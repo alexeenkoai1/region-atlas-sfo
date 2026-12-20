@@ -2,13 +2,15 @@
 
 Работы выполнили Алексеенко Илья Игоревич и Фурсов Андрей Анатольевич.
 
-[Открыть сайт](https://alexeenkoai1.github.io/region-atlas-sfo/) · [К семинару](https://alexeenkoai1.github.io/region-atlas-sfo/#/seminar) · [Краткий обзор](https://alexeenkoai1.github.io/region-atlas-sfo/#/show/1) · [Скачать работы](https://alexeenkoai1.github.io/region-atlas-sfo/#/files)
+[Открыть сайт](https://alexeenkoai1.github.io/region-atlas-sfo/) · [К семинару](https://alexeenkoai1.github.io/region-atlas-sfo/#/seminar) · [Презентации](https://alexeenkoai1.github.io/region-atlas-sfo/#/presentations) · [Краткий обзор](https://alexeenkoai1.github.io/region-atlas-sfo/#/show/1) · [Скачать работы](https://alexeenkoai1.github.io/region-atlas-sfo/#/files)
 
 Пять работ по региональной экономике. На главной можно сопоставить десять регионов Сибирского федерального округа в 2005 и 2024 годах. Внутри каждой работы доступны расчёты и источники. Краткий обзор листается стрелками на клавиатуре. Клавиша Esc закрывает его.
 
 ## Вопросы к семинару
 
-В [подборке](https://alexeenkoai1.github.io/region-atlas-sfo/#/seminar) 60 вопросов с ответами. Можно выбрать работу, найти слово в тексте или открыть нужную страницу с расчётом. В [памятке](files/seminar.pdf) собраны краткие выводы и все вопросы. В разделе [Презентации](https://alexeenkoai1.github.io/region-atlas-sfo/#/presentations) можно открыть каждую работу в четырёх слайдах или [скачать все пять](files/slides.zip).
+В [подборке](https://alexeenkoai1.github.io/region-atlas-sfo/#/seminar) 60 вопросов с ответами. Можно выбрать работу, найти слово в тексте или открыть нужную страницу с расчётом. В [памятке](files/seminar.pdf) собраны краткие выводы и все вопросы. В разделе [Презентации](https://alexeenkoai1.github.io/region-atlas-sfo/#/presentations) можно пролистать каждую работу на сайте или [скачать все пять](files/slides.zip).
+
+У каждого из 20 слайдов своя ссылка. Например, на [слайде о торговле и транспорте](https://alexeenkoai1.github.io/region-atlas-sfo/#/presentations/4/3) можно сопоставить результаты с уровнем по России и открыть исходные данные. На компьютере слайды переключаются стрелками, на телефоне достаточно провести пальцем по экрану. Кнопка в правом верхнем углу разворачивает презентацию на весь экран.
 
 К [дереву целей](https://alexeenkoai1.github.io/region-atlas-sfo/#/tree) относятся [20 вопросов](https://alexeenkoai1.github.io/region-atlas-sfo/#/seminar/2). Условия выпуска, приёмки и обслуживания опытной партии предложены авторами. Сроки и объёмы в проекте не означают, что заказы уже оформлены.
 

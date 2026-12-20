@@ -25,7 +25,7 @@ const themeSwitch=`<button class="round theme-switch" data-act="theme" data-them
 const authors=['Алексеенко Илья Игоревич','Фурсов Андрей Анатольевич']
 const credits=(cls,heading='Выполнили')=>`<div class="credits ${cls}"><span class="credit-title">${heading}</span><span class="credit-name">${authors[0]}</span><span class="credit-name">${authors[1]}</span></div>`
 function shared(page){
- const nav=`<a class="navlink ${page==='home'?'here':''}" href="#/">Работы</a><a class="navlink ${page==='sources'?'here':''}" href="#/sources">Источники</a><a class="navlink ${page==='files'?'here':''}" href="#/files">Файлы</a>`
+ const nav=`<a class="navlink ${page==='home'?'here':''}" href="#/">Работы</a><a class="navlink ${page==='presentations'?'here':''}" href="#/presentations">Презентации</a><a class="navlink ${page==='sources'?'here':''}" href="#/sources">Источники</a><a class="navlink ${page==='files'?'here':''}" href="#/files">Файлы</a>`
  mast.innerHTML=`<div class="wrap top">${fullLogo}<nav aria-label="Основное меню">${nav}</nav>${themeSwitch}<a class="btn primary" aria-label="К семинару" href="#/seminar">${ic('book',17)}<span class="long">К семинару</span><span class="short">Семинар</span></a><button data-act="menu" class="round mobile" aria-label="Меню" aria-expanded="false" aria-controls="mobile-menu">${ic('menu')}</button></div><div id="mobile-menu" hidden>${nav}</div>`
  foot.innerHTML=`<div class="wrap foot"><div>${['home','sources','seminar'].includes(page)?credits('end-credits','Авторы'):''}СИУ РАНХиГС · Новосибирск, 2026</div><div>Программно-целевой подход<br>в управлении регионом</div><a href="#/sources">Данные и методика ${ic('arrow',17)}</a></div>`
 }
@@ -43,7 +43,7 @@ const briefs=[null,
 function readingHead(i){
  const t=briefs[i]
  return `<div class="summary-pair"><p class="assignment"><b>Задание</b>${t.task}</p><p class="answer"><b>Короткий ответ</b>${t.answer}</p></div>
- <nav class="reading-nav" aria-label="По работе"><button data-jump="interactive">${t.read}${ic('down',17)}</button><button data-jump="${t.seen}">${t.proof}${ic('down',17)}</button>${i===5?`<button data-jump="park-limit">Расчёт субсидии${ic('down',17)}</button>`:''}<a class="seminar-link" href="files/slides-${I(i)}.pdf#page=1" target="_blank" rel="noopener">Презентация ${ic('up',17)}</a><a class="seminar-link" href="#/seminar/${i}">Вопросы (${D[i].questions.length}) ${ic('arrow',17)}</a><a href="files/${I(i)}.pdf#page=${t.print}" class="read-pdf" target="_blank" rel="noopener">Читать работу ${ic('up',17)}</a></nav>`
+ <nav class="reading-nav" aria-label="По работе"><button data-jump="interactive">${t.read}${ic('down',17)}</button><button data-jump="${t.seen}">${t.proof}${ic('down',17)}</button>${i===5?`<button data-jump="park-limit">Расчёт субсидии${ic('down',17)}</button>`:''}<a class="seminar-link" href="#/presentations/${i}/1">Презентация ${ic('play',16)}</a><a class="seminar-link" href="#/seminar/${i}">Вопросы (${D[i].questions.length}) ${ic('arrow',17)}</a><a href="files/${I(i)}.pdf#page=${t.print}" class="read-pdf" target="_blank" rel="noopener">Читать работу ${ic('up',17)}</a></nav>`
 }
 const atPage=(i,j,pg,label)=>link({...D[i].sources[j],url:D[i].sources[j].url.split('#')[0]+'#page='+pg},label)
 const docType=u=>u.includes('/gisip/reg_')||/\.pdf(?:$|[#?])|\/file\/pdf|sozd\.duma\.gov\.ru\/download/.test(u)&&!D[1].sources.slice(15,17).some(v=>v.url===u)?'Документ':/\.xlsx?|\.rtf|sozd\.duma\.gov\.ru\/download/.test(u)?'Скачать файл':/fedstat\.ru/.test(u)?'Таблица ЕМИСС':/\/api\/Documents/.test(u)?'Выгрузка с портала':'Перейти к источнику'
@@ -340,18 +340,17 @@ const deckDescriptions=['',
  'Почему у торговли и транспорта Новосибирской области разные результаты по двум критериям.',
  'Кому положены льготы и как отличить новые рабочие места от перевода сотрудников из города.']
 const deckLink=(i,fmt)=>`<a class="btn light" href="files/slides-${I(i)}.${fmt}${fmt==='pdf'?'#page=1':''}" ${fmt==='pdf'?'target="_blank" rel="noopener"':`download="${I(i)}_${deckFileNames[i]}.pptx"`} aria-label="${fmt==='pdf'?'Открыть слайды':'Скачать презентацию'} к работе ${i} в ${fmt.toUpperCase()}">${fmt==='pdf'?ic('up',17):ic('download',17)} ${fmt==='pdf'?'Открыть PDF':'Скачать PPTX'}</a>`
-const deckShelf=()=>`<div class="deck-shelf">${titles.slice(1).map((t,j)=>`<div class="shelf-work"><span class="ix">${I(j+1)}</span><div><h3><a href="${artlink(j+1)}">${t}</a></h3><p>${deckDescriptions[j+1]}</p></div><div class="shelf-actions">${deckLink(j+1,'pdf')}${deckLink(j+1,'pptx')}</div></div>`).join('')}</div>
+const deckShelf=()=>`<div class="deck-shelf">${titles.slice(1).map((t,j)=>`<div class="shelf-work"><span class="ix">${I(j+1)}</span><div><h3><a href="#/presentations/${j+1}/1" aria-label="Смотреть презентацию «${t}»">${t} ${ic('play',16)}</a></h3><p>${deckDescriptions[j+1]}</p></div><div class="shelf-actions">${deckLink(j+1,'pdf')}${deckLink(j+1,'pptx')}</div></div>`).join('')}</div>
  <div class="shelf-end"><a class="btn primary" href="files/slides.zip" download="Пять_презентаций.zip">${ic('download')} Скачать все презентации</a>
  <a href="files/slides.pdf#page=1" target="_blank" rel="noopener">20 слайдов в одном PDF ${ic('up',17)}</a></div>`
-const presentationsPage=()=>`<div class="wrap paper deck-list"><div class="crumb"><a href="#/seminar">${ic('back',17)} К семинару</a></div><h1>Презентации</h1>${credits('work-credits','Авторы')}
- <p class="lead">По четыре слайда на каждую работу. Первый слайд даёт главный вывод. Нажмите на номер страницы внизу слайда, чтобы открыть расчёт или обоснование.</p>${deckShelf()}</div>`
+const presentationsPage=()=>window.atlasReader?.page()||`<div class="wrap paper deck-list"><h1>Презентации</h1>${credits('work-credits','Авторы')}<p class="lead">Просмотр слайдов не загрузился. Обновите страницу или откройте нужную презентацию в PDF.</p>${deckShelf()}</div>`
 const seminarTitles=['Все работы','Прогноз','Дерево целей','График','Специализация СФО','Меры поддержки']
 const seminarFile=()=>`<a class="btn light guide-file" download="К_семинару_вопросы_и_ответы.pdf" href="files/seminar.pdf">${ic('download',19)} Скачать памятку в PDF</a>`
 const qaFold=s=>s.toLocaleLowerCase('ru-RU').replaceAll('ё','е').replace(/[\u00a0\s]+/gu,' ').replace(/[‐–‑—]/gu,'-').trim()
 function questionsOf(i) {
  const x=D[i].questions
  return `<section class="qa-work" data-questions="${i}">
- <header><span>Работа ${I(i)}</span><div class="qa-items-links"><a href="files/slides-${I(i)}.pdf#page=1" target="_blank" rel="noopener">Презентация ${ic('up',17)}</a><a href="${artlink(i)}">Открыть работу ${ic('arrow',18)}</a></div></header>
+ <header><span>Работа ${I(i)}</span><div class="qa-items-links"><a href="#/presentations/${i}/1">Презентация ${ic('play',16)}</a><a href="${artlink(i)}">Открыть работу ${ic('arrow',18)}</a></div></header>
  <h2>${titles[i]}</h2>
  ${x.map((v,j)=>`${j%5===0?`<div class="qa-group"><h3>${esc(v.group)}</h3>`:''}
  <details class="qa-item" id="q-${i}-${j+1}" data-q="${j+1}">
@@ -453,7 +452,7 @@ function deck(slide){
  `<div class="flow numbers-show">${[['67,50','Прогноз 2022 года'],['66,60','Минэкономразвития'],['67,85','Банк России']].map(([v,t])=>`<div><strong>${v}</strong><span>${t}</span></div>`).join('')}</div>`,
  'В сравнении с одним и тем же прогнозом отклонение меняет знак. Поэтому для сорта «Юралс» приведены обе оценки, а средняя ошибка рассчитана отдельно по трём темпам прироста.']
  ][[4,2,5,3,1].indexOf(id)]
- return `<article class="slide"><div class="slide-top"><span>${I(slide)} / 05</span><a href="${artlink(id)}">К работе ${I(id)} ${ic('up',17)}</a><a class="slide-qa" href="#/seminar/${id}">Вопросы</a><div class="spacer"></div>${credits('show-credits','Авторы')}${themeSwitch}<button class="round" data-act="full" aria-label="Полный экран">${ic('fullscreen',22)}</button><a href="#/" class="round" aria-label="Закрыть показ">${ic('close',24)}</a></div>
+ return `<article class="slide"><div class="slide-top"><span>${I(slide)} / 05</span><a href="${artlink(id)}">К работе ${I(id)} ${ic('up',17)}</a><a class="slide-deck" href="#/presentations/${id}/1">Презентация</a><a class="slide-qa" href="#/seminar/${id}">Вопросы</a><div class="spacer"></div>${credits('show-credits','Авторы')}${themeSwitch}<button class="round" data-act="full" aria-label="Полный экран">${ic('fullscreen',22)}</button><a href="#/" class="round" aria-label="Закрыть показ">${ic('close',24)}</a></div>
  <div class="slide-inner"><h1>${title}</h1><p class="s-sub">${sub}</p>${visual}<p class="s-tail">${tail}</p></div><div class="slide-foot"><button class="btn light" data-act="slide" data-v="-1" ${slide===1?'disabled':''}>${ic('back')} Назад</button><div class="dots">${showOrder.map((v,i)=>`<a href="#/show/${i+1}" class="${slide===i+1?'on':''}" aria-label="Слайд ${i+1}"></a>`).join('')}</div><button class="btn primary" data-act="slide" data-v="1">${slide===5?'Завершить':'Дальше'} ${ic('arrow')}</button></div></article>`
 }
 const route=()=>location.hash.replace(/^#\/?/,'').split('/').filter(Boolean)
@@ -465,7 +464,8 @@ function render(){
  if(!pages.concat(['show','sources','files','seminar','presentations']).includes(page))page='home'
  const show=page==='show'
  document.body.classList.toggle('show',show)
- if(!show&&document.fullscreenElement)document.exitFullscreen().catch(()=>{})
+ if(page!=='presentations')window.atlasReader?.leave()
+ if(!show&&page!=='presentations'&&document.fullscreenElement)document.exitFullscreen().catch(()=>{})
  if(!show)shared(page)
  if(page==='regions'){
   state.yearNote='';state.reg=valid(p,A.keys.slice(1),'54');state.year=valid(+q,[2005,2024],2024)
@@ -483,6 +483,7 @@ function render(){
  window.syncTheme()
  document.title=({seminar:'К семинару',presentations:'Презентации',show:'Краткий обзор · '+state.slide+'/5',files:'Файлы работ',sources:'Источники',home:'Как развивается регион'}[page]||titles[pages.indexOf(page)])+' · Атлас Сибири'
  window.scrollTo(0,0);m.focus({preventScroll:true});lastPage=page;motionAtRoute(page,prev,lastSlide)
+ if(page==='presentations')window.atlasReader?.mount()
 }
 function replaceRoute(path){
  try{history.replaceState(null,'','#/'+path)}catch(e){if(location.hash!=='#/'+path)location.hash='/'+path}
