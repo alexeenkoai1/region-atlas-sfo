@@ -26,24 +26,24 @@ const authors=['Алексеенко Илья Игоревич','Фурсов А
 const credits=(cls,heading='Выполнили')=>`<div class="credits ${cls}"><span class="credit-title">${heading}</span><span class="credit-name">${authors[0]}</span><span class="credit-name">${authors[1]}</span></div>`
 function shared(page){
  const nav=`<a class="navlink ${page==='home'?'here':''}" href="#/">Работы</a><a class="navlink ${page==='sources'?'here':''}" href="#/sources">Источники</a><a class="navlink ${page==='files'?'here':''}" href="#/files">Файлы</a>`
- mast.innerHTML=`<div class="wrap top">${fullLogo}<nav aria-label="Основное меню">${nav}</nav>${themeSwitch}<a class="btn primary" aria-label="Начать защиту" href="#/show/1">${ic('play',17)}<span class="long">Начать защиту</span><span class="short">Защита</span></a><button data-act="menu" class="round mobile" aria-label="Меню" aria-expanded="false" aria-controls="mobile-menu">${ic('menu')}</button></div><div id="mobile-menu" hidden>${nav}</div>`
- foot.innerHTML=`<div class="wrap foot"><div>${['home','sources'].includes(page)?credits('end-credits','Авторы'):''}СИУ РАНХиГС · Новосибирск, 2026</div><div>Программно-целевой подход<br>в управлении регионом</div><a href="#/sources">Данные и методика ${ic('arrow',17)}</a></div>`
+ mast.innerHTML=`<div class="wrap top">${fullLogo}<nav aria-label="Основное меню">${nav}</nav>${themeSwitch}<a class="btn primary" aria-label="К семинару" href="#/seminar">${ic('book',17)}<span class="long">К семинару</span><span class="short">Семинар</span></a><button data-act="menu" class="round mobile" aria-label="Меню" aria-expanded="false" aria-controls="mobile-menu">${ic('menu')}</button></div><div id="mobile-menu" hidden>${nav}</div>`
+ foot.innerHTML=`<div class="wrap foot"><div>${['home','sources','seminar'].includes(page)?credits('end-credits','Авторы'):''}СИУ РАНХиГС · Новосибирск, 2026</div><div>Программно-целевой подход<br>в управлении регионом</div><a href="#/sources">Данные и методика ${ic('arrow',17)}</a></div>`
 }
 const host=url=>new URL(url).hostname.replace(/^www\./,'').replace('xn--80acudsbkfjdz2czc.xn--p1ai','научныйприбор.рф').replace('xn--90ab5f.xn--p1ai','вэб.рф')
 const sourceList=i=>explainSources(i)
-const sourceEnd=i=>`<details class="refs"><summary>Источники работы <span>${D[i].sources.length}</span>${ic('caret')}</summary>${sourceList(i)}</details><div class="after"><a href="#/">${ic('back')} Все работы</a>${downloads(i)}${i<5?`<a href="${artlink(i+1)}">${titles[i+1]} ${ic('arrow')}</a>`:'<a href="#/show/1">К защите '+ic('arrow')+'</a>'}</div>`
+const sourceEnd=i=>`<details class="refs"><summary>Источники работы <span>${D[i].sources.length}</span>${ic('caret')}</summary>${sourceList(i)}</details><div class="after"><a href="#/">${ic('back')} Все работы</a>${downloads(i)}${i<5?`<a href="${artlink(i+1)}">${titles[i+1]} ${ic('arrow')}</a>`:'<a href="#/seminar">К семинару '+ic('arrow')+'</a>'}</div>`
 const paper=(i,body,title=titles[i])=>`<article class="wrap paper"><div class="crumb"><a href="#/">${ic('back',17)} Все работы</a><span> / </span>Задание ${I(i)}<div class="spacer"></div><button class="see-sources" data-act="sources">${ic("book",18)} Источники</button>${downloads(i)}</div><h1>${title}</h1>${credits('work-credits')}${readingHead(i)}${body}${sourceEnd(i)}</article>`
 // Сначала объясняем ответ, затем даём возможность повторить расчёт.
 const briefs=[null,
  {task:'Сопоставить прогноз Минэкономразвития с фактом за 2014 и 2024 годы по пяти показателям.',answer:'В 2014 году прогноз роста оказался точнее. Средняя абсолютная ошибка по темпам роста ВВП, промышленности и сельского хозяйства составила 1,57 процентного пункта против 3,40 в 2024 году.',read:'Прогноз и факт',proof:'Проверить ошибку',seen:'forecast-check',print:3},
- {task:'Обосновать проблему технологического суверенитета на примере Новосибирской области и разложить цель на задачи и мероприятия.',answer:'Предлагаем к концу 2030 года передать минимум три новых спектрометра двум или более внешним заказчикам. У двух институтов уже есть опыт работы с такими приборами.',read:'Схема и веса',proof:'Проверить приёмку',seen:'acceptance',print:2},
+ {task:'Обосновать проблему технологического суверенитета на примере Новосибирской области и разложить цель на задачи и мероприятия.',answer:'Предлагаем к концу 2030 года изготовить в области минимум три новых спектрометра, передать их хотя бы двум внешним заказчикам и провести первое обслуживание каждого прибора.',read:'Схема и веса',proof:'Проверить результат',seen:'acceptance',print:2},
  {task:'Показать, в каком порядке регион разрабатывает документы и когда их нужно обновлять.',answer:'По условию стратегия действует с 2027 года. Документы для неё готовят в 2026-м. Через шесть лет, в 2032 году, наступает срок подготовки следующих долгосрочных прогнозов.',read:'Открыть график',proof:'Почему 2032 год',seen:'calendar-check',print:2},
  {task:'Определить специализацию округа и десяти регионов по двум коэффициентам за 2024 год. Сравнить с 2005 годом.',answer:'В 2024 году по всему округу только энергетика и образование превысили средний уровень России по обоим критериям — доле в экономике и добавленной стоимости на жителя.',read:'Посмотреть расчёт',proof:'Сравнить годы',seen:'changes',print:4},
  {task:'Сравнить формы развития регионов, число объектов, условия поддержки и конкретные налоговые льготы.',answer:'На примере семи форм видно, как разделить работу. В технопарке можно испытать прибор, у участников кластера заказать детали, а в промышленном парке разместить сборку.',read:'Сравнить формы',proof:'Пример по области',seen:'local-parks',print:3}]
 function readingHead(i){
  const t=briefs[i]
  return `<div class="summary-pair"><p class="assignment"><b>Задание</b>${t.task}</p><p class="answer"><b>Короткий ответ</b>${t.answer}</p></div>
- <nav class="reading-nav" aria-label="По работе"><button data-jump="interactive">${t.read}${ic('down',17)}</button><button data-jump="${t.seen}">${t.proof}${ic('down',17)}</button>${i===5?`<button data-jump="park-limit">Расчёт субсидии${ic('down',17)}</button>`:''}<a href="files/${I(i)}.pdf#page=${t.print}" class="read-pdf" target="_blank" rel="noopener">Читать работу ${ic('up',17)}</a></nav>`
+ <nav class="reading-nav" aria-label="По работе"><button data-jump="interactive">${t.read}${ic('down',17)}</button><button data-jump="${t.seen}">${t.proof}${ic('down',17)}</button>${i===5?`<button data-jump="park-limit">Расчёт субсидии${ic('down',17)}</button>`:''}<a class="seminar-link" href="files/slides-${I(i)}.pdf#page=1" target="_blank" rel="noopener">Презентация ${ic('up',17)}</a><a class="seminar-link" href="#/seminar/${i}">Вопросы (${D[i].questions.length}) ${ic('arrow',17)}</a><a href="files/${I(i)}.pdf#page=${t.print}" class="read-pdf" target="_blank" rel="noopener">Читать работу ${ic('up',17)}</a></nav>`
 }
 const atPage=(i,j,pg,label)=>link({...D[i].sources[j],url:D[i].sources[j].url.split('#')[0]+'#page='+pg},label)
 const docType=u=>u.includes('/gisip/reg_')||/\.pdf(?:$|[#?])|\/file\/pdf|sozd\.duma\.gov\.ru\/download/.test(u)&&!D[1].sources.slice(15,17).some(v=>v.url===u)?'Документ':/\.xlsx?|\.rtf|sozd\.duma\.gov\.ru\/download/.test(u)?'Скачать файл':/fedstat\.ru/.test(u)?'Таблица ЕМИСС':/\/api\/Documents/.test(u)?'Выгрузка с портала':'Перейти к источнику'
@@ -141,18 +141,21 @@ function finance(){
  <p>В этом примере нужно подтвердить минимум 3 млн рублей. Внутри доли заявителя как минимум 300 тысяч рублей пойдёт на исследования или разработки научного учреждения либо вуза. Прибавлять эти деньги ещё раз нельзя. Стоимость партии определит смета.</p>
  <div class="evidence">${atPage(2,3,23,'Размер субсидии, пункты 39–40')}${atPage(2,3,45,'Участие научной организации, приложение 2')}</div></section>`
 }
+const workPage=(i,page,label)=>`<a href="files/${I(i)}.pdf#page=${page}" target="_blank" rel="noopener">${esc(label)} ${ic('up',17)}</a>`
 const acceptanceCases=[
- ['Один получатель','Три прибора приняла одна организация.','79 %','Даже если выполнены остальные семь мероприятий, пункт 3.2 не выполнен. Нужны два разных заказчика. Из 100 % вычитаем вес приёмки, то есть 35 % × 60 % = 21 %.'],
- ['Повторный акт','В трёх актах указаны два разных номера.','2 из 3','Повторный акт относится к тому же прибору. Если получателей уже двое, остаётся передать ещё один новый экземпляр.'],
- ['Нет акта обслуживания','Два заказчика вовремя приняли три прибора. Обслуживание прошли два из трёх.','66,7 %','Условие поставки выполнено. Для обслуживания результат равен 2 / 3 × 100 %. Нужен сервисный акт на третий прибор.'],
- ['Всё выполнено','Три прибора с разными номерами, два внешних заказчика и три акта обслуживания.','3 из 3','При общей спецификации и соблюдении сроков поставка и обслуживание подтверждены. Остальные мероприятия проверяют по их собственным документам.']]
+ ['Один получатель','Все три прибора обслужены, но их приняла одна организация.','1 ИНН','Цель не достигнута. Даже если приборы установили в разных филиалах, у организации один ИНН. Нужен второй внешний заказчик.'],
+ ['Повторный акт','В трёх актах указаны два разных заводских номера.','2 из 3','Цель не достигнута. Повторный акт относится к тому же прибору. Если получателей уже двое, остаётся передать и обслужить ещё один экземпляр.'],
+ ['Не хватает акта','Два заказчика приняли три прибора. Обслужены два.','66,7 %','Цель не достигнута. Охват сервисом равен 2 / 3 × 100 %. Третий прибор тоже должен пройти обслуживание. Нужен акт с его заводским номером.'],
+ ['Вся партия','Три новых номера, два внешних заказчика и три акта обслуживания.','100 %','Цель достигнута. Сверяем номера в протоколах испытаний, актах приёмки и сервисных актах. По каждому из трёх принятых приборов есть документ о первом обслуживании в срок.'],
+ ['Четвёртый прибор','Два заказчика приняли четыре прибора. Обслужены три.','75 %','Цель не достигнута. В расчёт входят все принятые приборы. Три акта из четырёх дают 3 / 4 × 100 % = 75 %. Обслужить нужно и четвёртый прибор.'],
+ ['Нет приёмки','Ни один прибор ещё не принят заказчиком.','0 шт.','Цель не достигнута. Рассчитать охват обслуживанием пока нельзя. В знаменателе должно стоять число принятых приборов, а оно равно нулю.']]
 function scenario(n=0){
  const a=acceptanceCases[n]
  return `<div class="case-pick">${acceptanceCases.map((c,j)=>`<button data-case="${j}" aria-pressed="${j===n}">${c[0]}</button>`).join('')}</div><div class="case-answer" aria-live="polite"><strong>${a[2]}</strong><div><h3>${a[1]}</h3><p>${a[3]}</p></div></div>`
 }
 function calendarCheck(){
  return `<section class="textblock" id="calendar-check"><h2>Почему именно 2032 год</h2>
- <p>График веду от начала разработки. Первый комплект готовят в 2026 году, второй — спустя шесть лет, в 2032-м. Стратегия начинает действовать годом позже разработки, поэтому отсчёт от 2027 года сдвинул бы подготовку на год.</p>
+ <p>Отсчёт ведём с начала разработки. Первый комплект готовят в 2026 году, второй — спустя шесть лет, в 2032-м. Стратегия начинает действовать годом позже разработки, поэтому отсчёт от 2027 года сдвинул бы подготовку на год.</p>
  <div class="dates-line"><span><strong>2026</strong>Разработка</span><i>+ 6 лет</i><span><strong>2032</strong>Новый прогноз</span></div>
  <p>В самом регионе уже был случай, когда долгосрочный прогноз уточнили до очередного полного цикла. Прогноз на 2022–2036 годы утвердили 29 декабря 2021 года. 6 августа 2024 года в него внесли изменения. ${cite(3,[22,24])}</p>
  <div class="evidence">${link(D[3].sources[22],'Прогноз № 564-п')}${link(D[3].sources[24],'Поправки № 371-п')}</div>
@@ -259,13 +262,22 @@ function forecastBody(){
 const forecastPage=()=>paper(1,`<div id="interactive">${forecastBody()}</div>`,'Точность прогноза развития России')
 function treeBody(){
  const T=D[2],t=T.tasks[state.tree]
- return `<div class="tree"><div class="root"><strong>Цель проекта</strong><p>${esc(T.goal)}</p></div><div class="branches">${T.tasks.map((t,i)=>`<button data-act="tree" data-v="${i}" aria-pressed="${i===state.tree}"><strong>${t.weight} %</strong><span>${t.name}</span>${ic('caret',18)}</button>`).join('')}</div></div>
- <div class="branch-detail"><h3>${t.name}</h3><p>${t.why}</p>
- <div class="actions">${t.actions.map((v,j)=>`<div><div class="actionnum">Мероприятие ${state.tree+1}.${j+1} · ${v.weight} % задачи</div><h3>${v.name}</h3><dl>${[['Показатель',v.indicator],['Единица',v.unit],['Исходное значение',v.baseline],['Цель',v.target],['Срок',v.deadline],['Ответственный',v.owner],['Как проверить',v.source],['Вес в общей цели',`${t.weight} % × ${v.weight} % = ${t.weight*v.weight/100} %`]].map(([l,x])=>`<dt>${l}</dt><dd>${esc(x)}</dd>`).join('')}</dl></div>`).join('')}</div></div>`
+ return `<div class="tree"><div class="root"><strong>Генеральная цель</strong><p>${esc(T.goal)}</p></div><div class="branches">${T.tasks.map((b,i)=>`<button data-act="tree" data-v="${i}" aria-pressed="${i===state.tree}" aria-controls="branch-info"><strong>${b.weight} %</strong><span>${b.name}</span>${ic('caret',18)}</button>`).join('')}</div></div>
+ <div class="branch-detail" id="branch-info"><h3>${state.tree+1}. ${esc(t.name)}</h3><p>${esc(t.why)}</p>
+ <div class="actions">${t.actions.map((v,j)=>`<div><div class="actionnum">Мероприятие ${state.tree+1}.${j+1} · ${v.weight} % задачи</div><h3>${esc(v.name)}</h3><p class="action-owner">Отвечает ${esc(v.owner[0].toLocaleLowerCase('ru-RU')+v.owner.slice(1))}</p><p class="action-how">${esc(v.how)}</p><dl>${[['Показатель',v.indicator],['Единица',v.unit],['Целевое значение',v.target+(v.unit==='%'?' %':'')],['Срок',v.deadline],['Как проверить',v.source],['Данные за 2026 год',v.baseline],['Вес в общей цели',`${t.weight} % × ${v.weight} % = ${t.weight*v.weight/100} %`]].map(([l,x])=>`<dt>${l}</dt><dd>${esc(x)}</dd>`).join('')}</dl></div>`).join('')}</div></div>`
 }
-const treePage=()=>paper(2,`<section class="textblock"><h2>Что мешает выпуску</h2><p>${esc(D[2].problem)} ${cite(2,[4,5,11,12])}</p></section><h2>Дерево целей и восемь мероприятий</h2><p>Выберите одну из четырёх задач. Под ней откроются два мероприятия с их сроками и показателями.</p><div id="interactive">${treeBody()}</div>
- <section class="textblock"><h2>Почему три прибора</h2><p>${esc(D[2].reason)} ${cite(2,[4,5,9])}</p>
- <h2>Как оценить результат</h2><p>Сумма весов четырёх задач равна 100 %. Внутри каждой задачи веса двух мероприятий тоже составляют 100 %. Например, приёмка приборов получает 60 % от задачи весом 35 %, то есть 21 % всей цели. Это проектная оценка значимости.</p><p>Если закупка проходила по закону № 44-ФЗ, в реестре открытых контрактов можно проверить документ о приёмке. Один и тот же заводской номер считаем только один раз. ${cite(2,[0,10])}</p></section><section id="acceptance"><h2>Зачтут ли поставку</h2><p>Четыре учебных примера показывают, почему одних процентов недостаточно. Выберите, что указано в актах.</p><div class="scenarios">${scenario()}</div></section>${finance()}`,'Дерево целей для выпуска спектрометров')
+const treePage=()=>paper(2,`<section class="textblock"><h2>Что мешает выпуску</h2><p>${esc(D[2].problem)} ${cite(2,[4,5,11])}</p>
+ <p>Для нас вклад области в технологический суверенитет состоит в том, чтобы местный изготовитель мог повторить сборку и обслуживать приборы по документации российских разработчиков. Происхождение каждой детали нужно проверять отдельно.</p></section>
+ <h2>Дерево целей и восемь мероприятий</h2><p>Выберите задачу, чтобы увидеть два действия, сроки и документы для проверки. Веса, сроки и распределение обязанностей мы предлагаем для проекта.</p><div id="interactive">${treeBody()}</div>
+ <section class="textblock"><h2>Почему три прибора</h2><p>${esc(D[2].reason)}</p>
+ <h2>Когда можно начинать сборку</h2><p>Координатор собирает заявки лабораторий, комиссия выбирает изготовителя. Затем предприятие согласует с заказчиками поставку и первое обслуживание. Начать сборку можно, когда стороны подписали договоры, смета полностью обеспечена и изготовитель получил документацию с правом на выпуск и сервис.</p>
+ <p>К концу 2029 года планируем испытать партию. С января по март 2030 года разработчики обучат двух действующих инженеров изготовителя. До 30 июня каждый должен самостоятельно найти и устранить учебную неисправность, повторить измерение и подтвердить результат протоколом. Если основной инженер выбывает, вызов принимает резервный. Замену допускают после такой же проверки.</p>
+ <div class="evidence">${workPage(2,5,'От заявки до договора, с. 5')}${workPage(2,8,'Проверка инженеров, с. 8')}</div>
+ <h2>Что означают веса</h2><p>Сумма весов четырёх задач равна 100 %. Внутри каждой задачи веса двух мероприятий тоже дают 100 %. На приёмку приходится 60 % задачи весом 35 %, то есть 21 % всей работы. Вес показывает значимость этапа. Саму цель проверяем по приборам, внешним заказчикам и сервисным актам.</p>
+ <p>Каждый заводской номер считаем один раз. Внешних заказчиков различаем по ИНН. Для открытых закупок по закону № 44-ФЗ документ о приёмке можно сверить с записью в реестре контрактов. ${cite(2,[0,10])}</p></section>
+ <section id="acceptance"><h2>Достигнута ли цель</h2><p>Представим, что к 31 декабря 2030 года сборка в области и испытания по единой документации подтверждены. Выберите пример и проверьте, что следует из актов.</p><div class="scenarios">${scenario()}</div>
+ <div class="evidence">${workPage(2,9,'Условия зачёта, с. 9')}<a href="#/seminar/2">20 вопросов по дереву целей ${ic('arrow',18)}</a></div></section>${finance()}`,'Дерево целей для выпуска спектрометров')
+
 const gyears=Array.from({length:13},(_,i)=>2026+i)
 const glabel={prep:'Подготовка',active:'Действие',review:'Пересмотр или новый цикл',optional:'По отдельному решению'}
 function ganttBody(){
@@ -320,7 +332,100 @@ document.addEventListener('click',e=>{
  result.innerHTML=limitResult(+button.dataset.cost);displayMotion(result,5)
 })
 function supportPage(){return paper(5,`<h2>Сравнение двух форм</h2><p>Выберите две формы из семи. Для каждой формы указано, какие объекты вошли в подсчёт и на какую дату.</p><div id="interactive">${formBody()}</div>${localParks()}${supportLimit()}${parkProof()}${actsBlock()}<section class="textblock"><h2>Как совместить инструменты в Новосибирской области</h2><p>${esc(D[5].conclusion)} ${cite(5,[8,13,19,29,33])}</p><p>Для трёх спектрометров из <a href="#/tree">дерева целей</a> мы бы заказали корпуса и платы у подрядчиков, а настройку оставили разработчику. Расширять цех стоит после повторных заказов.</p><p>Для территории «Линево» можно проверить два условия на примере предприятия с 4 млн рублей капитальных вложений. При восьми новых постоянных местах порог занятости не пройден. При двенадцати пройдены оба количественных порога первого года. Отдельно проверяют вид деятельности и другие условия получения статуса. ${cite(5,[8,33])}</p></section><h2>Все семь форм</h2><div class="table-wrap"><table class="forms-all"><thead><tr><th>Форма</th><th>Количество и охват</th><th>Ссылки</th></tr></thead><tbody>${D[5].rows.map((r,j)=>`<tr><th><button data-act="openform" data-v="${j}">${r.name} ${ic('up',17)}</button></th><td>${esc(r.count)}</td><td>${cite(5,r.refs)}</td></tr>`).join('')}</tbody></table></div>`)}
-function filesPage(){return `<div class="wrap paper"><h1>Файлы работ</h1>${credits('work-credits','Авторы')}<p class="lead">В таблицах сохранены формулы и исходные числа. Тексты и схему можно редактировать. Для просмотра и печати у каждой работы есть версия в PDF.</p><div class="filelist">${titles.slice(1).map((t,j)=>`<div><a href="${artlink(j+1)}"><span class="ix">${I(j+1)}</span>${t}</a>${downloads(j+1)}</div>`).join('')}</div><a class="btn primary" download href="files/atlas.zip">${ic('download')} Скачать все работы одним архивом</a><section><h2>Исходные данные для проверки</h2><p>В каждой строке есть территория, отрасль, абсолютные суммы, численность населения, две оценки доли и оба рассчитанных коэффициента. Для сравнения регионов СФО взяты десять субъектов одного состава.</p>
+const deckFileNames=['','Точность_прогноза','Дерево_целей','Диаграмма_Ганта','Специализация_СФО','Формы_развития']
+const deckDescriptions=['',
+ 'Почему в 2024 году на сельское хозяйство пришлось больше половины суммы ошибок прогноза.',
+ 'Как проследить путь каждого спектрометра от испытаний до первого обслуживания в лаборатории.',
+ 'Почему следующий цикл разработки начинается в 2032 году и когда можно уточнить прогноз досрочно.',
+ 'Почему у торговли и транспорта Новосибирской области разные результаты по двум критериям.',
+ 'Кому положены льготы и как отличить новые рабочие места от перевода сотрудников из города.']
+const deckLink=(i,fmt)=>`<a class="btn light" href="files/slides-${I(i)}.${fmt}${fmt==='pdf'?'#page=1':''}" ${fmt==='pdf'?'target="_blank" rel="noopener"':`download="${I(i)}_${deckFileNames[i]}.pptx"`} aria-label="${fmt==='pdf'?'Открыть слайды':'Скачать презентацию'} к работе ${i} в ${fmt.toUpperCase()}">${fmt==='pdf'?ic('up',17):ic('download',17)} ${fmt==='pdf'?'Открыть PDF':'Скачать PPTX'}</a>`
+const deckShelf=()=>`<div class="deck-shelf">${titles.slice(1).map((t,j)=>`<div class="shelf-work"><span class="ix">${I(j+1)}</span><div><h3><a href="${artlink(j+1)}">${t}</a></h3><p>${deckDescriptions[j+1]}</p></div><div class="shelf-actions">${deckLink(j+1,'pdf')}${deckLink(j+1,'pptx')}</div></div>`).join('')}</div>
+ <div class="shelf-end"><a class="btn primary" href="files/slides.zip" download="Пять_презентаций.zip">${ic('download')} Скачать все презентации</a>
+ <a href="files/slides.pdf#page=1" target="_blank" rel="noopener">20 слайдов в одном PDF ${ic('up',17)}</a></div>`
+const presentationsPage=()=>`<div class="wrap paper deck-list"><div class="crumb"><a href="#/seminar">${ic('back',17)} К семинару</a></div><h1>Презентации</h1>${credits('work-credits','Авторы')}
+ <p class="lead">По четыре слайда на каждую работу. Первый слайд даёт главный вывод. Нажмите на номер страницы внизу слайда, чтобы открыть расчёт или обоснование.</p>${deckShelf()}</div>`
+const seminarTitles=['Все работы','Прогноз','Дерево целей','График','Специализация СФО','Меры поддержки']
+const seminarFile=()=>`<a class="btn light guide-file" download="К_семинару_вопросы_и_ответы.pdf" href="files/seminar.pdf">${ic('download',19)} Скачать памятку в PDF</a>`
+const qaFold=s=>s.toLocaleLowerCase('ru-RU').replaceAll('ё','е').replace(/[\u00a0\s]+/gu,' ').replace(/[‐–‑—]/gu,'-').trim()
+function questionsOf(i) {
+ const x=D[i].questions
+ return `<section class="qa-work" data-questions="${i}">
+ <header><span>Работа ${I(i)}</span><div class="qa-items-links"><a href="files/slides-${I(i)}.pdf#page=1" target="_blank" rel="noopener">Презентация ${ic('up',17)}</a><a href="${artlink(i)}">Открыть работу ${ic('arrow',18)}</a></div></header>
+ <h2>${titles[i]}</h2>
+ ${x.map((v,j)=>`${j%5===0?`<div class="qa-group"><h3>${esc(v.group)}</h3>`:''}
+ <details class="qa-item" id="q-${i}-${j+1}" data-q="${j+1}">
+ <summary><span class="qa-index">${I(j+1)}</span><span>${esc(v.q)}</span>${ic('caret',23)}</summary>
+ <div class="qa-reply"><p>${esc(v.a)}</p>
+ <div class="qa-proof"><a class="qa-page" href="files/${I(i)}.pdf#page=${v.page}" target="_blank" rel="noopener">Работа ${i}, с. ${v.page} ${ic('up',17)}</a>
+ ${v.refs.length?`<span>${v.refs.length>1?'Источники':'Источник'} ${cite(i,v.refs.map(v=>v-1))}</span>`:'<span>Проектное решение</span>'}
+ ${i===5&&j>=8?'<span>Условный пример</span>':''}
+ <a class="qa-self" href="#/seminar/${i}/${j+1}" aria-label="Ссылка на вопрос ${j+1} по работе ${i}">${ic('link',18)} Ссылка на вопрос</a></div>
+ </div></details>${(j+1)%5===0?'</div>':''}`).join('')}</section>`
+}
+function seminarPage(){
+ return `<article class="wrap paper seminar">
+ <div class="qa-intro"><div><h1>К семинару</h1><p>Пять презентаций по четыре слайда и 60 вопросов с ответами. Из каждого ответа можно перейти к нужной странице работы.</p><a class="qa-overview" href="#/show/1">${ic('play',16)} Краткий обзор пяти работ</a></div>
+ <div class="qa-buttons"><a class="btn primary" href="#/presentations">${ic('book',19)} Пять презентаций</a>${seminarFile()}</div></div>
+ <div class="qa-tools">
+ <h2>Вопросы и ответы</h2>
+ <label class="qa-search">${ic('search',22)}<input type="search" id="qa-search" aria-label="Поиск по вопросам и ответам" placeholder="Например, приёмка или ВРП" autocomplete="off"></label>
+ <div class="qa-topics" role="group" aria-label="Выбрать работу">${seminarTitles.map((t,i)=>`<button data-topic="${i}" aria-pressed="false">${t}</button>`).join('')}</div>
+ <div class="qa-state"><span role="status" id="qa-count"></span><button type="button" class="qa-expand">Раскрыть ответы</button></div>
+ </div>
+ <div class="qa-none" hidden><p>По этому запросу вопросов нет. Попробуйте другое слово или поищите во всех работах.</p><button class="btn light" type="button" id="qa-reset">Показать все вопросы</button></div>
+ ${[1,2,3,4,5].map(questionsOf).join('')}
+ <button class="qa-return" data-jump="qa-search">Вернуться к поиску ${ic('up',18)}</button>
+ </article>`
+}
+function mountQuestions(initial,question) {
+ const root=$('.seminar'),query=$('#qa-search'),count=$('#qa-count'),expand=$('.qa-expand'),buttons=[...root.querySelectorAll('[data-topic]')]
+ let topic=initial,shown=[]
+ const index=[...root.querySelectorAll('.qa-work')].map(section=>{
+  const id=+section.dataset.questions
+  return {section,id,parts:[...section.querySelectorAll('.qa-group')].map(group=>({group,items:[...group.querySelectorAll('details')].map(el=>{
+   const v=D[id].questions[+el.dataset.q-1]
+   return {el,t:qaFold([titles[id],v.group,v.q,v.a].join(' '))}
+  })}))}
+ })
+ const label=()=>{expand.textContent=shown.every(el=>el.open)?'Свернуть ответы':'Раскрыть ответы'}
+ const save=()=>replaceRoute('seminar'+(topic?'/'+topic:''))
+ function refresh(){
+  const words=qaFold(query.value).split(' ').filter(Boolean)
+  buttons.forEach(b=>b.setAttribute('aria-pressed',+b.dataset.topic===topic))
+  shown=[]
+  for(const {section,id,parts} of index){
+   const before=shown.length
+   for(const {group,items} of parts){
+    const from=shown.length
+    for(const {el,t} of items){
+     el.hidden=!!(topic&&topic!==id)||!words.every(x=>t.includes(x))
+     if(!el.hidden)shown.push(el)
+    }
+    group.hidden=from===shown.length
+   }
+   section.hidden=before===shown.length
+  }
+  count.textContent='Найдено '+shown.length+' из 60'
+  $('.qa-none').hidden=shown.length!==0
+  expand.hidden=shown.length===0
+  label()
+ }
+ query.addEventListener('input',()=>{if(route()[2])save();refresh()})
+ buttons.forEach(b=>b.addEventListener('click',()=>{topic=+b.dataset.topic;save();refresh()}))
+ $('#qa-reset').addEventListener('click',()=>{topic=0;query.value='';save();refresh();query.focus()})
+ expand.addEventListener('click',()=>{const open=!shown.every(el=>el.open);shown.forEach(el=>el.open=open);label()})
+ root.addEventListener('toggle',label,true)
+ refresh()
+ const target=topic&&question?document.getElementById('q-'+topic+'-'+question):null
+ if(topic&&!target)requestAnimationFrame(()=>{if(root.isConnected)root.querySelector('.qa-tools').scrollIntoView({block:'start',behavior:'instant'})})
+ if(target){
+  target.open=true
+  requestAnimationFrame(()=>{if(target.isConnected)goToBlock(target)})
+ }
+}
+
+function filesPage(){return `<div class="wrap paper"><h1>Файлы работ</h1>${credits('work-credits','Авторы')}<p class="lead">В таблицах сохранены формулы и исходные числа. Тексты и схему можно редактировать. Для просмотра и печати у каждой работы есть версия в PDF.</p><div class="filelist">${titles.slice(1).map((t,j)=>`<div><a href="${artlink(j+1)}"><span class="ix">${I(j+1)}</span>${t}</a>${downloads(j+1)}</div>`).join('')}</div><a class="btn primary" download href="files/atlas.zip">${ic('download')} Скачать все работы одним архивом</a><div class="guide-download">${seminarFile()}<a class="seminar-link" href="#/seminar">60 вопросов к семинару ${ic('arrow',18)}</a></div><section><h2>Презентации по пяти работам</h2>${deckShelf()}</section><section><h2>Исходные данные для проверки</h2><p>В каждой строке есть территория, отрасль, абсолютные суммы, численность населения, две оценки доли и оба рассчитанных коэффициента. Для сравнения регионов СФО взяты десять субъектов одного состава.</p>
  <div class="csv-row">${[2005,2024].map(y=>`<a class="btn light" href="files/rosstat-${y}.csv" download>${ic('download',18)} Росстат, ${y} год</a>`).join('')}<a class="btn light" href="files/gisp-check.csv" download>${ic("download",18)} Реестры ГИСП</a><a class="btn light" href="files/sources.csv" download>${ic("download",18)} Все источники</a></div></section></div>`}
 function sourcesPage(){return `<div class="wrap paper"><h1>Источники и методика</h1><p class="lead">В списке ${D.slice(1).reduce((a,t)=>a+t.sources.length,0)} позиций. Номера совпадают со списками в работах. Выберите задание или найдите таблицу, ведомство, номер закона. Название открывает первоисточник.</p>
  <div class="source-download"><a class="btn light" href="files/sources.csv" download>${ic('download')} Скачать реестр источников</a><a href="#/regions/54/2024/7">Пример проверки расчёта ${ic('arrow',18)}</a></div><label class="search">${ic('search',23)}<input type="search" placeholder="Например, Росстат или 172-ФЗ" aria-label="Найти источник"></label><div class="case-pick filter-work" aria-label="Отбор по заданию">${['Прогноз','Дерево целей','График','Регионы','Меры поддержки'].map((l,i)=>`<button aria-pressed="false" data-filterwork="${i+1}">${I(i+1)} · ${l}</button>`).join('')}</div><p class="small" id="matches" aria-live="polite"></p>
@@ -328,16 +433,16 @@ function sourcesPage(){return `<div class="wrap paper"><h1>Источники и
  <section class="textblock"><h2>Карта и оформление</h2><p>Границы десяти регионов упрощены для показа. Источник геометрии — <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© участники OpenStreetMap, ODbL</a>, GIS-Lab, <a href="https://github.com/codeforgermany/click_that_hood/blob/main/public/data/russia.geojson" target="_blank" rel="noopener">Click That ’Hood</a>. <a href="assets/map-license.txt">Лицензия проекта</a>. Значения на карте рассчитаны по данным Росстата.</p><p>Шрифт Google Sans с кириллицей. <a href="assets/OFL.txt">Лицензия на шрифт</a>. Данные и правовые источники проверены 20 декабря 2026 года.</p></section></div>`}
 
 
-const showOrder=[4,2,5,3,1]
+const showOrder=[1,2,3,4,5]
 function deck(slide){
  const id=showOrder[slide-1]
  const [title,sub,visual,tail]=[
  ['Почему у торговли и транспорта разные результаты?','Новосибирская область · 2024 год · Россия = 1',
  `<div class="duo">${[6,7].map(i=>`<div><h2>${i===6?'Торговля и ремонт':'Транспорт и хранение'}</h2>${A[2024].rows['54'].coeff[i].map((v,j)=>`<div class="brow"><span>${j===0?'Кл':'Кдп'}</span><div class="track"><i style="width:${v*55}%"></i><b style="left:55%"></b></div><strong>${num(v,3)}</strong></div>`).join('')}</div>`).join('')}</div>`,
  'Доля торговли в экономике области выше, чем по России, а добавленная стоимость на жителя ниже. У транспорта оба коэффициента выше единицы.'],
- ['Как вывести прибор из лаборатории в серию?','Новосибирская область · Проект на 2027–2030 годы',
- `<div class="slide-goal"><div><strong>3</strong>новых прибора</div>${ic('arrow',50)}<div><strong>2</strong>внешних заказчика или больше</div></div><div class="weight-strip">${D[2].tasks.map((v,j)=>`<div style="flex:${v.weight}">${v.weight} %<small>${['Спрос и бюджет','Производство','Выпуск и приёмка','Сервис'][j]}</small></div>`).join('')}</div>`,
- 'К 31 декабря 2030 года два внешних заказчика должны подтвердить приёмку как минимум трёх новых ЭПР-спектрометров на 9 ГГц. Существующие приборы в эту цель не входят.'],
+ ['Как выпустить первую партию приборов?','Новосибирская область · Проект на 2027–2030 годы',
+ `<div class="slide-goal"><div><strong>3</strong>новых прибора или больше</div>${ic('arrow',50)}<div><strong>2</strong>внешних заказчика или больше</div></div><div class="weight-strip">${D[2].tasks.map((v,j)=>`<div style="flex:${v.weight}">${v.weight} %<small>${['Спрос и бюджет','Производство','Выпуск и приёмка','Сервис'][j]}</small></div>`).join('')}</div>`,
+ 'К концу 2030 года нужно передать заказчикам новую партию ЭПР-спектрометров на 9 ГГц и обслужить каждый принятый прибор. Сверяем заводские номера в актах.'],
  ['Как довести разработку до серии?','Условный маршрут для Новосибирской области',
  `<div class="flow">${[['Технопарк','Доработка и испытания'],['Кластер','Поставщики компонентов'],['Промышленный парк','Площадка для сборки']].map(([t,q])=>`<div><strong>${t}</strong><span>${q}</span></div>`).join(ic('arrow',34))}</div>`,
  'Технопарк, кластер и промышленный парк можно сочетать в одном проекте. Право на льготы проверяют отдельно для конкретной площадки, вида деятельности и получателя.'],
@@ -347,8 +452,8 @@ function deck(slide){
  ['Что меняется при выборе источника?','Цена нефти сорта «Юралс» в 2024 году · долл. за баррель',
  `<div class="flow numbers-show">${[['67,50','Прогноз 2022 года'],['66,60','Минэкономразвития'],['67,85','Банк России']].map(([v,t])=>`<div><strong>${v}</strong><span>${t}</span></div>`).join('')}</div>`,
  'В сравнении с одним и тем же прогнозом отклонение меняет знак. Поэтому для сорта «Юралс» приведены обе оценки, а средняя ошибка рассчитана отдельно по трём темпам прироста.']
- ][slide-1]
- return `<article class="slide"><div class="slide-top"><span>${I(slide)} / 05</span><a href="${artlink(id)}">К работе ${I(id)} ${ic('up',17)}</a><div class="spacer"></div>${credits('show-credits','Авторы')}${themeSwitch}<button class="round" data-act="full" aria-label="Полный экран">${ic('fullscreen',22)}</button><a href="#/" class="round" aria-label="Выйти из защиты">${ic('close',24)}</a></div>
+ ][[4,2,5,3,1].indexOf(id)]
+ return `<article class="slide"><div class="slide-top"><span>${I(slide)} / 05</span><a href="${artlink(id)}">К работе ${I(id)} ${ic('up',17)}</a><a class="slide-qa" href="#/seminar/${id}">Вопросы</a><div class="spacer"></div>${credits('show-credits','Авторы')}${themeSwitch}<button class="round" data-act="full" aria-label="Полный экран">${ic('fullscreen',22)}</button><a href="#/" class="round" aria-label="Закрыть показ">${ic('close',24)}</a></div>
  <div class="slide-inner"><h1>${title}</h1><p class="s-sub">${sub}</p>${visual}<p class="s-tail">${tail}</p></div><div class="slide-foot"><button class="btn light" data-act="slide" data-v="-1" ${slide===1?'disabled':''}>${ic('back')} Назад</button><div class="dots">${showOrder.map((v,i)=>`<a href="#/show/${i+1}" class="${slide===i+1?'on':''}" aria-label="Слайд ${i+1}"></a>`).join('')}</div><button class="btn primary" data-act="slide" data-v="1">${slide===5?'Завершить':'Дальше'} ${ic('arrow')}</button></div></article>`
 }
 const route=()=>location.hash.replace(/^#\/?/,'').split('/').filter(Boolean)
@@ -357,7 +462,7 @@ let lastPage=''
 function render(){
  const prev=lastPage,lastSlide=state.slide
  let [page='home',p,q,r]=route()
- if(!pages.concat(['show','sources','files']).includes(page))page='home'
+ if(!pages.concat(['show','sources','files','seminar','presentations']).includes(page))page='home'
  const show=page==='show'
  document.body.classList.toggle('show',show)
  if(!show&&document.fullscreenElement)document.exitFullscreen().catch(()=>{})
@@ -372,10 +477,11 @@ function render(){
  if(page==='calendar')state.gantt=clip(p,7)
  if(page==='show')state.slide=clip(p,5,1)||1
  if(page==='home'&&p){state.home=valid(p,A.keys.slice(2),'54');state.hy=valid(+q,[2005,2024],2024)}
- const renders={home,forecast:forecastPage,tree:treePage,regions:regionPage,calendar:calendarPage,support:supportPage,show:()=>deck(state.slide),sources:sourcesPage,files:filesPage}
+ const renders={home,forecast:forecastPage,tree:treePage,regions:regionPage,calendar:calendarPage,support:supportPage,show:()=>deck(state.slide),sources:sourcesPage,files:filesPage,seminar:seminarPage,presentations:presentationsPage}
  m.innerHTML=renders[page]()
+ if(page==='seminar')mountQuestions(clip(p,5),clip(q,20))
  window.syncTheme()
- document.title=({show:'Защита · '+state.slide+'/5',files:'Файлы работ',sources:'Источники',home:'Как развивается регион'}[page]||titles[pages.indexOf(page)])+' · Атлас Сибири'
+ document.title=({seminar:'К семинару',presentations:'Презентации',show:'Краткий обзор · '+state.slide+'/5',files:'Файлы работ',sources:'Источники',home:'Как развивается регион'}[page]||titles[pages.indexOf(page)])+' · Атлас Сибири'
  window.scrollTo(0,0);m.focus({preventScroll:true});lastPage=page;motionAtRoute(page,prev,lastSlide)
 }
 function replaceRoute(path){
@@ -436,7 +542,7 @@ function selectAction(act,v,el){
   else if(wasKeyboard)container.querySelector(focusSelector)?.focus({preventScroll:true})
  }
 }
-function goSlide(step){const n=state.slide+step;if(n<1)return;location.hash=n>5?'/':'/show/'+n}
+function goSlide(step){const n=state.slide+step;if(n<1)return;location.hash=n>5?'/seminar':'/show/'+n}
 const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches
 function toast(t){const s=$('#status');s.textContent=t;setTimeout(()=>s.textContent='',3600)}
 document.addEventListener('change',e=>{const el=e.target.closest('select[data-pick]');if(el)selectAction(el.dataset.pick,el.value,el)})
