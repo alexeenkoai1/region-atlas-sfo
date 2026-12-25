@@ -643,7 +643,7 @@ window.atlasReader=(()=>{
  const deckUrl=(b,p)=>'#/presentations/'+b+'/'+p
  const pos=(b,p)=>(b-1)*4+p
  const address=n=>deckUrl(Math.ceil(n/4),1+(n-1)%4)
- const glyph=(name,label,body)=>`<button class="round rr-tool" type="button" data-reader="${name}" aria-label="${label}" title="${label}">${body}</button>`
+ const glyph=(name,label,body)=>`<button class="round rr-tool" type="button" data-reader="${name}" aria-label="${label}" title="${label}">${body}<span class="rr-tool-label">${name==='files'?'Скачать':name==='share'?'Скопировать ссылку':name==='full'?(isFull()?'Свернуть':'На весь экран'):label}</span></button>`
  const sansWrap=t=>esc(t).replace(/(\d) (гг?\.|%|п\. п\.|ГГц|млн|лет|рублей|тыс\.)/g,'$1 $2').replace(/№ /g,'№ ').replace(/(\d) (?=\d{3}(?!\d))/g,'$1 ').replace(/(ЭПР)-/g,'$1‑')
  function prose(s,kind=''){
   return s?s.split('\n\n').map(t=>`<p class="${kind}">${sansWrap(t)}</p>`).join(''):''
@@ -790,7 +790,7 @@ window.atlasReader=(()=>{
   if(!el)return
   el.title=screenLabel()
   el.setAttribute('aria-label',el.title)
-  el.innerHTML=on?closeScreen:ic('fullscreen',20)
+  el.innerHTML=(on?closeScreen:ic('fullscreen',20))+'<span class="rr-tool-label">'+(on?'Свернуть':'На весь экран')+'</span>'
   window.scrollTo(0,0)
  }
  function toggleScreen(){
@@ -806,7 +806,7 @@ window.atlasReader=(()=>{
   const file=files[b-1]
   file.classList.add('rr-current-file')
   const download=$('.rr-other [data-reader="files"]')
-  download.title='Файлы презентации «'+books[b].name+'»'
+  download.title='Скачать презентацию «'+books[b].name+'» в PDF или PowerPoint'
   download.setAttribute('aria-label',download.title)
   files.forEach((row,j)=>row.querySelector('h3 a').addEventListener('click',e=>{
    if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button>0)return
@@ -815,7 +815,10 @@ window.atlasReader=(()=>{
   }))
   current=pos(b,p)
   document.title=books[b].name+' · Слайд '+p+' из 4 · Атлас Сибири'
-  if(previous&&previous!==current)displayMotion($('.rr-frame'),current>previous?18:-18,true,275)
+  if(previous&&previous!==current){
+   displayMotion($('.rr-frame'),current>previous?13:-13,true,225)
+   atlasUI.announce('Работа '+b+'. Слайд '+p+' из 4. '+$('.rr-frame h1').innerText)
+  }
   const sc=$('.rr-sources')
   sc.addEventListener('click',e=>{
    if(e.target!==sc)return
@@ -847,25 +850,29 @@ window.atlasReader=(()=>{
     return
    }
    if(el.dataset.rrYear){
+    const oldYear=$('.rr-year [aria-pressed=true]')?.getBoundingClientRect().left
     $('.rr-visual').innerHTML=forecast(+el.dataset.rrYear,books[1].pages[0].rows)
-    $('.rr-year [aria-pressed=true]').focus({preventScroll:true})
+    const year=$('.rr-year [aria-pressed=true]')
+    year.focus({preventScroll:true})
+    if(oldYear!=null)atlasUI.moveSelection(year,oldYear-year.getBoundingClientRect().left)
+    displayMotion($('.rr-formula'),4,false,200)
    }
    switch(el.dataset.reader){
    case 'service':
     $('.rr-visual').innerHTML=service(el.getAttribute('aria-pressed')!=='true')
     $('[data-reader="service"]').focus({preventScroll:true})
+    displayMotion($('.rr-service strong'),4,false,185)
     break
    case 'sources':sc.showModal();sc.scrollTop=0;break
    case 'full':toggleScreen();break
    case 'files':
-    file.querySelector('h3 a').focus({preventScroll:true})
-    file.scrollIntoView({block:'center',behavior:reduced()?'instant':'smooth'})
+    atlasUI.slideDownloads(file,b,p,el)
     break
    case 'share':{
     const base=location.protocol==='file:'?'https://alexeenkoai1.github.io/region-atlas-sfo/':location.href.split('#')[0]
     const url=base+deckUrl(b,p)
     try{await navigator.clipboard.writeText(url);toast('Ссылка на слайд скопирована')}
-    catch{window.prompt('Ссылка на слайд',url)}
+    catch{atlasUI.manualLink(url,el)}
     break
    }
    }

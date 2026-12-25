@@ -2,8 +2,8 @@
 const $=q=>document.querySelector(q),D=window.works,A=D[4],m=$('main'),mast=$('#mast'),foot=$('#foot')
 const titles=['','Точность прогноза развития России','Дерево целей','Диаграмма Ганта','Специализация регионов СФО','Формы регионального развития']
 const pages=['home','forecast','tree','calendar','regions','support']
-const hints=['','Прогноз и факт по пяти показателям за 2014 и 2024 годы','Как наладить выпуск научных приборов в области','Какие документы обновляют через шесть лет','Десять регионов в 2005 и 2024 годах','Семь форм, льготы и примеры из Новосибирской области']
-const icons={down:'M12 5v14m-6-6 6 6 6-6',sun:'M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0',moon:'M20 14.1A8 8 0 0 1 9.9 4 8.45 8.45 0 1 0 20 14.1Z',arrow:'M5 12h14m-6-6 6 6-6 6',back:'M19 12H5m6-6-6 6 6 6',up:'M5 19 19 5M6 5h13v13',caret:'m6 9 6 6 6-6',play:'M6 4.5a1 1 0 0 1 1.5-.85l13 7.5a1 1 0 0 1 0 1.7l-13 7.5a1 1 0 0 1-1.5-.85Z',close:'M5 5l14 14M19 5 5 19',download:'M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4',fullscreen:'M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6',doc:'M6 3h8l5 5v13H5V3h1m8 0v6h5M9 13h6m-6 4h4',link:'M9 15l6-6m-5-2 2-2a5 5 0 0 1 7 7l-2 2M7 10l-2 2a5 5 0 0 0 7 7l2-2',book:'M12 6C9 3 6 3 2 4v15c4-1 7-1 10 2 3-3 6-3 10-2V4c-4-1-7-1-10 2v15',search:'M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-2 6 5 5',menu:'M3 6h18M3 12h18M3 18h18',print:'M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6Z'}
+const hints=['','Прогноз и факт по пяти показателям за 2014 и 2024 годы','Как наладить выпуск спектрометров в регионе','Когда разрабатывать и обновлять документы региона','Десять регионов в 2005 и 2024 годах','Семь форм, льготы и примеры из Новосибирской области']
+const icons={homeUp:'M12 20V4m-7 7 7-7 7 7',list:'M9 5h12M9 12h12M9 19h12M3 5h1M3 12h1M3 19h1',check:'m4 12 5 5L20 6',help:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 16v.2M9.6 9a2.45 2.45 0 1 1 4.1 2.3c-.9.69-1.7.95-1.7 2',data:'M3 4h18v16H3ZM3 10h18M10 10v10M3 15h18',down:'M12 5v14m-6-6 6 6 6-6',sun:'M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0',moon:'M20 14.1A8 8 0 0 1 9.9 4 8.45 8.45 0 1 0 20 14.1Z',arrow:'M5 12h14m-6-6 6 6-6 6',back:'M19 12H5m6-6-6 6 6 6',up:'M5 19 19 5M6 5h13v13',caret:'m6 9 6 6 6-6',play:'M6 4.5a1 1 0 0 1 1.5-.85l13 7.5a1 1 0 0 1 0 1.7l-13 7.5a1 1 0 0 1-1.5-.85Z',close:'M5 5l14 14M19 5 5 19',download:'M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4',fullscreen:'M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6',doc:'M6 3h8l5 5v13H5V3h1m8 0v6h5M9 13h6m-6 4h4',link:'M9 15l6-6m-5-2 2-2a5 5 0 0 1 7 7l-2 2M7 10l-2 2a5 5 0 0 0 7 7l2-2',book:'M12 6C9 3 6 3 2 4v15c4-1 7-1 10 2 3-3 6-3 10-2V4c-4-1-7-1-10 2v15',search:'M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-2 6 5 5',menu:'M3 6h18M3 12h18M3 18h18',print:'M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6Z'}
 const ic=(k,size=20)=>`<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="${k==='play'?'currentColor':'none'}" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${icons[k]}"/></svg>`
 const esc=t=>String(t??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const num=(v,n=2)=>Number(v).toLocaleString('ru-RU',{minimumFractionDigits:n,maximumFractionDigits:n}).replace('-', '−')
@@ -11,7 +11,7 @@ const signed=(v,n=2)=>(v>0?'+':'')+num(v,n),I=i=>String(i).padStart(2,'0'),lette
 const nm=k=>A.names[A.keys.indexOf(k)],nameReg=k=>k==='SF'?'Сибирский федеральный округ':nm(k)
 const link=(v,label)=>`<a href="${esc(v.url)}" target="_blank" rel="noopener noreferrer" title="${esc(v.label)}">${esc(label||v.label)}${ic('up',15)}</a>`
 const pathExt=i=>[1,3,4].includes(i)?'xlsx':'docx'
-const dl=(i,ext=pathExt(i),compact=false)=>`<a download="${I(i)}_${titles[i].replaceAll(' ','_')}.${ext}" href="files/${I(i)}.${ext}" class="btn ${ext==='pdf'?'subtle':'light'}" aria-label="Скачать «${titles[i]}» в формате ${ext.toUpperCase()}">${ic('download',17)}${compact?'':'Скачать '}${ext==='docx'?'Документ':ext==='xlsx'?'Таблица':'PDF'}</a>`
+const dl=(i,ext=pathExt(i),compact=false)=>`<a download="${I(i)}_${titles[i].replaceAll(' ','_')}.${ext}" href="files/${I(i)}.${ext}" class="btn ${ext==='pdf'?'subtle':'light'}" aria-label="Скачать «${titles[i]}» в формате ${ext==='xlsx'?'Excel (XLSX)':ext==='docx'?'Word (DOCX)':'PDF'}">${ic('download',17)}Скачать ${ext==='docx'?'Word':ext==='xlsx'?'Excel':'PDF'}</a>`
 const downloads=i=>`<div class="downloads">${dl(i,undefined,true)}${dl(i,'pdf',true)}</div>`
 const cite=(i,ids)=>`<span class="citations">${ids.map(j=>D[i].sources[j]?citeHint(i,j):'').join(' ')}</span>`
 const opts=(items,val)=>items.map(([v,t])=>`<option value="${v}" ${''+v===''+val?'selected':''}>${esc(t)}</option>`).join('')
@@ -25,14 +25,14 @@ const themeSwitch=`<button class="round theme-switch" data-act="theme" data-them
 const authors=['Алексеенко Илья Игоревич','Фурсов Андрей Анатольевич']
 const credits=(cls,heading='Выполнили')=>`<div class="credits ${cls}"><span class="credit-title">${heading}</span><span class="credit-name">${authors[0]}</span><span class="credit-name">${authors[1]}</span></div>`
 function shared(page){
- const nav=`<a class="navlink ${page==='home'?'here':''}" href="#/">Работы</a><a class="navlink ${page==='presentations'?'here':''}" href="#/presentations">Презентации</a><a class="navlink ${page==='sources'?'here':''}" href="#/sources">Источники</a><a class="navlink ${page==='files'?'here':''}" href="#/files">Файлы</a>`
- mast.innerHTML=`<div class="wrap top">${fullLogo}<nav aria-label="Основное меню">${nav}</nav>${themeSwitch}<a class="btn primary" aria-label="К семинару" href="#/seminar">${ic('book',17)}<span class="long">К семинару</span><span class="short">Семинар</span></a><button data-act="menu" class="round mobile" aria-label="Меню" aria-expanded="false" aria-controls="mobile-menu">${ic('menu')}</button></div><div id="mobile-menu" hidden>${nav}</div>`
+ const nav=`<a class="navlink ${(page==='home'||pages.includes(page))?'here':''}" href="#/">Работы</a><a class="navlink ${page==='presentations'?'here':''}" href="#/presentations">Презентации</a><a class="navlink ${page==='sources'?'here':''}" href="#/sources">Источники</a><a class="navlink ${page==='files'?'here':''}" href="#/files">Файлы</a>`
+ mast.innerHTML=`<div class="wrap top">${fullLogo}<nav aria-label="Основное меню">${nav}</nav><button class="site-search" title="Поиск по сайту (Ctrl + K)" data-ui="search" aria-label="Поиск по сайту" aria-haspopup="dialog" aria-keyshortcuts="Control+k Meta+k">${ic('search',20)}<span>Поиск</span><kbd>Ctrl K</kbd></button>${themeSwitch}<a class="btn primary" aria-label="К семинару" href="#/seminar">${ic('book',17)}<span class="long">К семинару</span><span class="short">Семинар</span></a><button data-act="menu" class="round mobile" aria-label="Меню" aria-expanded="false" aria-controls="mobile-menu">${ic('menu')}</button></div><div id="mobile-menu" hidden>${nav}</div>`
  foot.innerHTML=`<div class="wrap foot"><div>${['home','sources','seminar'].includes(page)?credits('end-credits','Авторы'):''}СИУ РАНХиГС · Новосибирск, 2026</div><div>Программно-целевой подход<br>в управлении регионом</div><a href="#/sources">Данные и методика ${ic('arrow',17)}</a></div>`
 }
 const host=url=>new URL(url).hostname.replace(/^www\./,'').replace('xn--80acudsbkfjdz2czc.xn--p1ai','научныйприбор.рф').replace('xn--90ab5f.xn--p1ai','вэб.рф')
 const sourceList=i=>explainSources(i)
-const sourceEnd=i=>`<details class="refs"><summary>Источники работы <span>${D[i].sources.length}</span>${ic('caret')}</summary>${sourceList(i)}</details><div class="after"><a href="#/">${ic('back')} Все работы</a>${downloads(i)}${i<5?`<a href="${artlink(i+1)}">${titles[i+1]} ${ic('arrow')}</a>`:'<a href="#/seminar">К семинару '+ic('arrow')+'</a>'}</div>`
-const paper=(i,body,title=titles[i])=>`<article class="wrap paper"><div class="crumb"><a href="#/">${ic('back',17)} Все работы</a><span> / </span>Задание ${I(i)}<div class="spacer"></div><button class="see-sources" data-act="sources">${ic("book",18)} Источники</button>${downloads(i)}</div><h1>${title}</h1>${credits('work-credits')}${readingHead(i)}${body}${sourceEnd(i)}</article>`
+const sourceEnd=i=>`<details class="refs" id="work-sources"><summary>Источники работы <span>${D[i].sources.length}</span>${ic('caret')}</summary>${sourceList(i)}</details><div class="after"><a href="#/">${ic('back')} Все работы</a>${downloads(i)}${i<5?`<a href="${artlink(i+1)}">${titles[i+1]} ${ic('arrow')}</a>`:'<a href="#/seminar">К семинару '+ic('arrow')+'</a>'}</div>`
+const paper=(i,body,title=titles[i])=>`<article class="wrap paper assignment-page" data-work="${i}"><div class="crumb"><a href="#/">${ic('back',17)} Все работы</a><span> / </span>Задание ${I(i)}<div class="spacer"></div><button class="see-sources" data-act="sources">${ic("book",18)} Источники (${D[i].sources.length})</button>${downloads(i)}</div><h1>${title}</h1>${credits('work-credits')}${readingHead(i)}${body}${sourceEnd(i)}</article>`
 // Сначала объясняем ответ, затем даём возможность повторить расчёт.
 const briefs=[null,
  {task:'Сопоставить прогноз Минэкономразвития с фактом за 2014 и 2024 годы по пяти показателям.',answer:'В 2014 году прогноз роста оказался точнее. Средняя абсолютная ошибка по темпам роста ВВП, промышленности и сельского хозяйства составила 1,57 процентного пункта против 3,40 в 2024 году.',read:'Прогноз и факт',proof:'Проверить ошибку',seen:'forecast-check',print:3},
@@ -43,7 +43,16 @@ const briefs=[null,
 function readingHead(i){
  const t=briefs[i]
  return `<div class="summary-pair"><p class="assignment"><b>Задание</b>${t.task}</p><p class="answer"><b>Короткий ответ</b>${t.answer}</p></div>
- <nav class="reading-nav" aria-label="По работе"><button data-jump="interactive">${t.read}${ic('down',17)}</button><button data-jump="${t.seen}">${t.proof}${ic('down',17)}</button>${i===4?`<button data-jump="national">Формула с занятия${ic('down',17)}</button>`:''}${i===5?`<button data-jump="park-limit">Расчёт субсидии${ic('down',17)}</button>`:''}<a class="seminar-link" href="#/presentations/${i}/1">Презентация ${ic('play',16)}</a><a class="seminar-link" href="#/seminar/${i}">Вопросы (${D[i].questions.length}) ${ic('arrow',17)}</a><a href="files/${I(i)}.pdf#page=${t.print}" class="read-pdf" target="_blank" rel="noopener">Читать работу ${ic('up',17)}</a></nav>`
+ <nav class="reading-nav" aria-label="Разделы работы ${i}">
+ <details class="work-menu"><summary aria-label="Сменить работу. Работа ${i}" title="Перейти к другой работе">${ic('list',19)}<span>Работа ${I(i)}</span>${ic('caret',16)}</summary>
+ <div class="work-pop">${titles.slice(1).map((t,j)=>`<a href="${artlink(j+1)}" ${j+1===i?'aria-current="page"':''}><span>${I(j+1)}</span>${t}${j+1===i?ic('check',18):''}</a>`).join('')}<a href="#/">${ic('back',17)} Все работы</a></div></details>
+ <button data-jump="interactive">${['','Прогноз и факт','Схема и веса','График','Расчёт','Сравнение'][i]}</button>
+ <button data-jump="${t.seen}">${['','Проверка ошибки','Проверка цели','Почему 2032 год','Сравнение лет','Пример НСО'][i]}</button>
+ ${i===4?`<button data-jump="national">Формула с занятия</button>`:''}${i===5?`<button data-jump="park-limit">Субсидия</button>`:''}
+ <button data-jump="work-sources">Источники</button><div class="nav-space"></div>
+ <a class="seminar-link" href="#/presentations/${i}/1">${ic('play',15)} Слайды</a><a class="seminar-link" href="#/seminar/${i}">Вопросы (${D[i].questions.length})</a>
+ <a href="files/${I(i)}.pdf#page=${t.print}" class="read-pdf" target="_blank" rel="noopener">Открыть PDF ${ic('up',17)}</a>
+ <i class="read-progress" aria-hidden="true"></i></nav>`
 }
 const atPage=(i,j,pg,label)=>link({...D[i].sources[j],url:D[i].sources[j].url.split('#')[0]+'#page='+pg},label)
 const docType=u=>u.includes('/gisip/reg_')||/\.pdf(?:$|[#?])|\/file\/pdf|sozd\.duma\.gov\.ru\/download/.test(u)&&!D[1].sources.slice(15,17).some(v=>v.url===u)?'Документ':/\.xlsx?|\.rtf|sozd\.duma\.gov\.ru\/download/.test(u)?'Скачать файл':/fedstat\.ru/.test(u)?'Таблица ЕМИСС':/\/api\/Documents/.test(u)?'Выгрузка с портала':'Перейти к источнику'
@@ -120,7 +129,7 @@ function moreSource(i,j){
 function explainSources(i){
  return `<ol class="sources">${D[i].sources.map((v,j)=>{
  const det=detailsFor(i,j)
- return `<li data-filter="${esc((v.label+' '+v.url+' '+host(v.url)+' '+det).toLocaleLowerCase('ru-RU'))}"><span>${I(j+1)}</span><div>${link(v)}${det?`<p class="locator">${esc(det)}</p>`:''}<small class="origin">${esc(host(v.url))} · ${docType(v.url)}</small>${moreSource(i,j)}</div></li>`
+ return `<li id="ref-${i}-${j+1}" data-filter="${esc((v.label+' '+v.url+' '+host(v.url)+' '+det).toLocaleLowerCase('ru-RU'))}"><span>${I(j+1)}</span><div>${link(v)}${det?`<p class="locator">${esc(det)}</p>`:''}<small class="origin">${esc(host(v.url))} · ${docType(v.url)}</small>${moreSource(i,j)}</div></li>`
  }).join('')}</ol>`
 }
 function forecastCheck(y,r){
@@ -199,21 +208,45 @@ function mapView(){
  const call=`<path d="M${x} ${yy} L${right?x+51:x-51} ${y1} H${x1}" fill="none" stroke="#2348df" stroke-width="1.9" /><circle cx="${x}" cy="${yy}" r="6" fill="#fff" stroke="#284de9" stroke-width="3"/><g transform="translate(${x1} ${y1})"><rect rx="19" x="-76" y="-19" width="152" height="38" fill="#2144d1"/><text x="0" y="6" fill="#fff" font-size="17" font-weight="620" text-anchor="middle">${count} ${gt(count)}</text></g>`
  const paths=sortedKeys.filter(t=>t!==k).concat(k).map(t=>{
   const v=rows[t].joint.length
-  return `<path data-act="map" data-v="${t}" class="area level-${v<2?1:v<4?2:v<6?3:4} ${t===k?'chosen':''}" aria-label="${nm(t)}, ${v} ${gt(v)}" d="${territory[t].path}" fill="${t===k?'#284fe5':tone(v)}"><title>${nm(t)} · ${v} ${gt(v)}</title></path>`
+  return `<path data-act="map" data-v="${t}" class="area level-${v<2?1:v<4?2:v<6?3:4} ${t===k?'chosen':''}" aria-label="${nm(t)}, ${v} ${gt(v)}" d="${territory[t].path}" fill="${t===k?'#284fe5':tone(v)}"></path>`
  }).join('')
- let groups=y===2024?A.short:A[y].labels
- return `<div class="map-head"><div><h2>Специализация Сибири</h2><p>В скольких отраслях доля в экономике и добавленная стоимость на жителя выше средних по России?</p></div>${seg(years,y,'hy')}</div>
- <div class="carto"><svg class="map" viewBox="0 0 640 505" role="img" aria-label="СФО, ${y} год. Выбранный регион — ${nm(k)}. Для переключения с клавиатуры используйте список под картой."><path d="${gridPath}" fill="none" stroke="#83bba7" stroke-width=".76" opacity=".34"/>${paths}<g pointer-events="none" class="pointer">${call}</g></svg><div class="geo-tip" hidden></div>
- <div class="map-key">${[[1,'0–1'],[2,'2–3'],[4,'4–5'],[6,'6 и более']].map(([n,t])=>`<span><i style="background:${tone(n)}"></i>${t}</span>`).join('')}</div>
+ const groups=y===2024?A.short:A[y].labels
+ const names=r.joint.map((j,t)=>t?groups[j][0].toLowerCase()+groups[j].slice(1):groups[j])
+ const shown=count>1&&names.slice(0,2).join(', ').length<=32?2:1
+ const extra=count-shown
+ const sectors=names.slice(0,shown).join(', ')
+ return `<div class="map-head"><div><h2>Специализация Сибири</h2><p>Выберите регион на карте или в списке. Цвет показывает число отраслей специализации.</p></div>${seg(years,y,'hy')}</div>
+ <div class="carto"><svg class="map" viewBox="0 0 640 505" role="img" aria-label="СФО, ${y} год. Выбранный регион — ${nm(k)}. Для переключения с клавиатуры используйте список под картой."><path d="${gridPath}" fill="none" stroke="#83bba7" stroke-width=".76" opacity=".34"/>${paths}<g pointer-events="none" class="pointer" aria-hidden="true">${call}</g></svg><div class="geo-tip" hidden></div>
+ <div class="map-key" aria-label="Число отраслей">${[[1,'0–1'],[2,'2–3'],[4,'4–5'],[6,'6 и более']].map(([n,t])=>`<span><i style="background:${tone(n)}"></i>${t}</span>`).join('')}</div>
  <div class="map-north" aria-hidden="true"><svg width="22" height="44" viewBox="0 0 22 44"><text x="11" y="11" text-anchor="middle" fill="currentColor" font-size="12" font-weight="650">С</text><path d="M11 16 19 39 11 34 3 39Z" fill="currentColor"/><path d="M11 21 16 35 11 32Z" fill="#dcf4e7"/></svg></div>
  </div>
- <div class="map-info"><div>${pick('Регион',pickerRegs.slice(1),k,'map','map-sel')}<p aria-live="polite">${r.joint.length?r.joint.map((j,t)=>t?groups[j][0].toLowerCase()+groups[j].slice(1):groups[j]).join(', '):'Ни одна отрасль не превысила оба порога'}</p></div>
- <a class="map-open" title="Открыть расчёт по региону" aria-label="Открыть расчёт. ${nm(k)}" href="#/regions/${k}/${y}/${r.joint[0]??0}">${ic('arrow',24)}</a></div>
- <div class="attrib"><a href="#/regions/${k}/${y}/${r.joint[0]??0}">Как считали</a><span>Росстат · <a target="_blank" rel="noopener" href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a></span></div>`
+ <div class="map-info"><div>${pick('Регион',pickerRegs.slice(1),k,'map','map-sel')}
+ <p aria-live="polite" aria-atomic="true"><span class="sr-only">${nm(k)}, ${y} год. ${count} ${gt(count)}. </span>${count?`<button class="map-sectors" data-ui="industries" aria-haspopup="dialog" aria-label="Отрасли специализации и расчёты. ${nm(k)}, ${y} год" title="Открыть список отраслей и выбрать расчёт"><span>${esc(sectors)}</span>${extra>0?`<b>Ещё ${extra}</b>`:ic('list',16)}</button>`:'Ни одна отрасль не превысила оба порога'}</p></div>
+ <a class="map-open" aria-label="Открыть расчёт. ${nm(k)}, ${y} год" href="#/regions/${k}/${y}/${r.joint[0]??0}/calc">Расчёт ${ic('arrow',20)}</a></div>
+ <div class="attrib"><button data-ui="method" aria-haspopup="dialog">${ic('help',16)} Как считали</button><span>Росстат · <a target="_blank" rel="noopener" href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a></span></div>`
+}
+// Меняем только данные карты, сохраняя геометрию, фокус и состояние кнопок.
+function refreshMap(container){
+ const draft=document.createElement('template')
+ draft.innerHTML=mapView()
+ const incoming=s=>draft.content.querySelector(s),live=s=>container.querySelector(s)
+ for(const b of container.querySelectorAll('[data-act=hy]'))b.setAttribute('aria-pressed',+b.dataset.v===state.hy)
+ live('.map').setAttribute('aria-label',incoming('.map').getAttribute('aria-label'))
+ for(const shape of container.querySelectorAll('.area')){
+  const next=incoming('.area[data-v="'+shape.dataset.v+'"]')
+  for(const name of ['class','fill','aria-label'])shape.setAttribute(name,next.getAttribute(name))
+ }
+ const pointer=live('.pointer'),chosen=live('.area.chosen')
+ if(chosen.nextElementSibling!==pointer)pointer.before(chosen)
+ pointer.replaceChildren(...incoming('.pointer').childNodes)
+ live('.map-sel select').value=state.home
+ live('.map-info p').replaceChildren(...incoming('.map-info p').childNodes)
+ for(const key of ['aria-label','href'])live('.map-open').setAttribute(key,incoming('.map-open').getAttribute(key))
+ live('.geo-tip').hidden=true
 }
 function home(){
- return `<div class="home wrap"><section class="index"><h1>Как развивается<br>регион<span class="dot">.</span></h1><p class="intro">Пять работ о том, чем живут регионы Сибири и как оценить меры поддержки.</p>
- <nav class="worklist" aria-label="Пять работ">${titles.slice(1).map((t,j)=>`<a href="${artlink(j+1)}"><span class="ix">${I(j+1)}</span><span>${t}<small>${hints[j+1]}</small></span>${ic('arrow',22)}</a>`).join('')}</nav></section>
+ return `<div class="home wrap"><section class="index"><h1>Как развивается<br>регион<span class="dot">?</span></h1><p class="intro">Пять работ об экономике Сибири, планировании и мерах поддержки регионов.</p>
+ <nav class="worklist" aria-label="Пять работ">${titles.slice(1).map((t,j)=>`<a href="${artlink(j+1)}"><span class="ix">${I(j+1)}</span><span>${t}<small>${hints[j+1]}</small></span><span class="row-arrow">${ic('arrow',20)}</span></a>`).join('')}</nav></section>
  <section class="map-panel" aria-label="Карта специализации регионов Сибири">${mapView()}</section></div>`
 }
 function explain(y,k,i){
@@ -222,7 +255,7 @@ function explain(y,k,i){
  const gap=(v,subject)=>`${subject} ${v===1?'совпадает со средней по России':(v>1?'выше':'ниже')+' средней по России на '+num(Math.abs(v-1)*100,Math.abs(v-1)<.00051?3:1)+' %'}`
  const reading=`${gap(l,'Доля отрасли')}. ${gap(p,'Добавленная стоимость на жителя')}.`
  const bar=(text,value)=>`<div class="brow"><span>${text}</span><div class="track"><i style="width:${100*value/(Math.max(1.7,l,p)*1.07)}%"></i><b style="left:${100/(Math.max(1.7,l,p)*1.07)}%"></b></div><strong>${precise(value)}</strong></div>`
- return `<div class="explain"><div><h3>${s}</h3><div class="bars">${bar('Кл',l)}${bar('Кдп',p)}</div><div class="legendline">Кл сравнивает доли отрасли, Кдп — добавленную стоимость на жителя. Вертикальная черта обозначает среднее по России.</div><p>${reading}</p><p class="plain-amount">На каждого жителя приходится <b>${num(r.v[i]*1000/r.pop,0)} ₽</b> добавленной стоимости в этой отрасли. В среднем по стране — ${num(u.v[i]*1000/u.pop,0)} ₽.</p></div>
+ return `<div class="explain"><div><h3>${s}</h3><div class="verdict ${l>1&&p>1?'yes':''}">${l>1&&p>1?ic('check',18)+' Оба коэффициента выше 1':(l>1?'Только Кл выше 1':p>1?'Только Кдп выше 1':'Оба коэффициента не выше 1')}</div><div class="bars">${bar('Кл',l)}${bar('Кдп',p)}</div><div class="legendline">Кл сравнивает доли отрасли, Кдп — добавленную стоимость на жителя. Вертикальная черта обозначает среднее по России.</div><p>${reading}</p><p class="plain-amount">На каждого жителя приходится <b>${num(r.v[i]*1000/r.pop,0)} ₽</b> добавленной стоимости в этой отрасли. В среднем по стране — ${num(u.v[i]*1000/u.pop,0)} ₽.</p></div>
  <div class="how"><h3>Как считали</h3><div class="eq"><span>Доля в ВРП региона и страны</span><strong>${num(r.share[i],3)} % / ${num(u.share[i],3)} % ≈ ${precise(l)}</strong></div>
  <div class="eq"><span>ВДС отрасли на жителя, руб.</span><strong>${num(r.v[i]*1000/r.pop,1)} / ${num(u.v[i]*1000/u.pop,1)} ≈ ${precise(p)}</strong></div>
  <p class="small">Листы «Кл ${y}» и «Кдп ${y}», ячейка <b>${cell}</b>. В формулах сохранена полная точность. ${cite(4,y===2024?[0,1,3]:[4,1,6])}</p></div></div>
@@ -246,7 +279,7 @@ function nationalComparison(){
  list.sort((a,b)=>Math.min(...b.now)-Math.min(...a.now))
  const pair=items=>items?items.map(n=>`<td>${num(n,4)}</td>`).join(''):'<td>—</td><td>—</td>'
  const row=({j,label,now,before})=>`<tr><th scope="row">${letter(j)} · ${esc(label)}</th>${pair(before)}${pair(now)}<td>${Math.min(...now)>1?'<strong>Да</strong>':'Нет'}</td></tr>`
- const table=(items,msg)=>`<div class="table-wrap"><table class="numbers" data-national><caption>${msg}</caption><thead><tr><th>Отрасль СФО</th><th>Кл 2005</th><th>Кдп 2005</th><th>Кл 2024</th><th>Кдп 2024</th><th>Оба &gt; 1 в 2024 г.</th></tr></thead><tbody>${items.map(row).join('')}</tbody></table></div>`
+ const table=(items,msg)=>`<div class="table-wrap"><table class="numbers" data-national><caption>${msg}</caption><thead><tr><th rowspan="2" scope="col">Отрасль СФО</th><th colspan="2" scope="colgroup">2005 год</th><th colspan="2" scope="colgroup">2024 год</th><th rowspan="2" scope="col">Оба &gt; 1 в 2024 г.</th></tr><tr><th scope="col">Кл</th><th scope="col">Кдп</th><th scope="col">Кл</th><th scope="col">Кдп</th></tr></thead><tbody>${items.map(row).join('')}</tbody></table></div>`
  return `<section class="textblock" id="national"><h2>Почему по формуле со слайда получаются три отрасли</h2>
  <p>Здесь сравниваем весь Сибирский федеральный округ со страной. В формуле с занятия долю отрасли в ВРП округа делим на её долю в ВВП России. Для расчёта на жителя берём добавленную стоимость отрасли из национальных счетов Росстата. ${cite(4,[0,1,13,16])}</p>
  ${table(list.slice(0,6),'Шесть отраслей с наибольшим Кдп за 2024 год. Россия = 1.')}
@@ -262,9 +295,9 @@ function regionBody(){
  const {reg:k,year:y,ind:i}=state,r=A[y].rows[k],u=A[y].rows.RU,labels=A[y].labels
  const inputs=`<div class="controls">${pick('Территория',pickerRegs,k,'reg')}${pick('Отрасль',labels.map((v,j)=>[j,letter(j)+' · '+v]),i,'ind','grow')}${seg(years,y,'year')}</div>`
  const col=(val)=>`<td class="${val>1?'positive':''}">${num(val,4)}</td>`
- return `<div class="start-calc"><p>Среднее по России принято за 1. Сравните долю отрасли в экономике и добавленную стоимость на жителя.</p><div class="expick"><span>Новосибирская область, 2024 год</span><button data-example="6" aria-pressed="${k==='54'&&i===6&&y===2024}">Торговля</button><button data-example="7" aria-pressed="${k==='54'&&i===7&&y===2024}">Транспорт</button></div></div>${inputs}${state.yearNote?`<p class="year-note" role="status">${esc(state.yearNote)}</p>`:""}${explain(y,k,i)}${crosscheck(y,k,i)}
+ return `<div class="start-calc"><h2>Расчёт по региону</h2><p>Здесь сравниваем регион с суммой по субъектам России. Среднее по стране равно 1.</p><div class="expick"><span>Примеры для Новосибирской области за 2024 год</span><button data-example="6" aria-pressed="${k==='54'&&i===6&&y===2024}">Торговля</button><button data-example="7" aria-pressed="${k==='54'&&i===7&&y===2024}">Транспорт</button></div></div>${inputs}${state.yearNote?`<p class="year-note" role="status">${esc(state.yearNote)}</p>`:""}${explain(y,k,i)}${crosscheck(y,k,i)}
  <section class="textblock"><h2>${nameReg(k)} в ${y} году</h2><p>${y===2024?A.conclusions[k]:`Число отраслей, где оба коэффициента выше единицы, — ${r.joint.length}. ВРП на жителя составил ${num(r.pc,1)} руб. В среднем по стране он был равен ${num(u.pc,1)} руб.`} ${cite(4,y===2024?[0,1,2]:[4,1,5])}</p></section>
- <div class="table-wrap"><table class="numbers sector"><caption>База по России — сумма ВРП регионов. Сравнение по разделам ${y===2024?'ОКВЭД 2':'ОКВЭД-2007'}. Выберите строку, чтобы увидеть расчёт.</caption><thead><tr><th>Отрасль</th><th>ВДС, млн руб.</th><th>Доля, %</th><th>По РФ, %</th><th>Кл</th><th>Кдп</th></tr></thead><tbody>${labels.map((label,j)=>`<tr class="${i===j?'selrow':''}" data-row="${j}"><th><button data-act="row" data-v="${j}"><span>${letter(j)}</span>${esc(label)}</button></th><td>${num(r.v[j]/1000,1)}</td><td>${num(r.share[j])}</td><td>${num(u.share[j])}</td>${col(r.coeff[j][0])}${col(r.coeff[j][1])}</tr>`).join('')}</tbody></table></div>
+ <div class="table-wrap"><table class="numbers sector"><caption>База по России — сумма ВРП регионов. Сравнение по разделам ${y===2024?'ОКВЭД 2':'ОКВЭД-2007'}. Выберите строку, чтобы увидеть расчёт.</caption><thead><tr><th>Отрасль</th><th>ВДС, млн руб.</th><th>Доля, %</th><th>По РФ, %</th><th>Кл</th><th>Кдп</th></tr></thead><tbody>${labels.map((label,j)=>`<tr class="${i===j?'selrow':''}" data-row="${j}"><th><button data-act="row" aria-pressed="${i===j}" data-v="${j}"><span>${letter(j)}</span>${esc(label)}</button></th><td>${num(r.v[j]/1000,1)}</td><td>${num(r.share[j])}</td><td>${num(u.share[j])}</td>${col(r.coeff[j][0])}${col(r.coeff[j][1])}</tr>`).join('')}</tbody></table></div>
  <div class="table-note">Жирным выделены значения строго выше 1. Численность населения — ${num(r.pop,0)} чел. ВРП — ${num(r.grp/1000,1)} млн руб. ${cite(4,y===2024?[0,1]:[4,1])}</div>
  <section id="changes"><h2>Что изменилось с 2005 года</h2><p>В таблице сопоставлены девять групп для выбранной территории. За каждый год берём сумму ВРП российских регионов. ${cite(4,[0,1,4,7])}</p>
  <div class="table-wrap"><table class="numbers"><thead><tr><th>Группа</th><th>Кл 2005</th><th>Кл 2024</th><th>Изменение</th><th>Кдп 2005</th><th>Кдп 2024</th><th>Изменение</th></tr></thead><tbody>${A.groups.map(([t],j)=>`<tr><th>${t}</th>${[0,1].map(n=>{const f=A[2005].rows[k].cmp[j][n],v=A[2024].rows[k].cmp[j][n];return `<td>${num(f,3)}</td><td>${num(v,3)}</td><td>${signed(v-f,3)}</td>`}).join('')}</tr>`).join('')}</tbody></table></div></section>
@@ -278,7 +311,7 @@ function regionPage(){return paper(4,`<div id="interactive">${regionBody()}</div
 function forecastBody(){
  const y=state.fy,r=D[1].rows.filter(t=>t.year===y)
  return `<div class="section-top"><h2>Прогноз и факт за ${y} год</h2>${seg([[2014,2014],[2024,2024]],y,'fy')}</div>
- <div class="plot"><div class="key"><span><i></i>Прогноз</span><span><i></i>Факт</span><span>Прирост к предыдущему году, %</span></div>${r.slice(0,3).map((v,j)=>`<div class="plotline"><div>${['Реальный ВВП','Промышленность','Сельское хозяйство'][j]}</div><div class="plotbars">${[v.forecast,v.fact].map((n,b)=>`<div class="pbar ${b?'fact':''} ${n<0?'minus':''}" style="left:${41+Math.min(n,0)*9}%;width:${Math.abs(n)*9}%"><b>${signed(n,1)}</b></div>`).join('')}</div></div>`).join('')}</div>
+ <div class="plot"><div class="key"><span><i></i>Прогноз</span><span><i></i>Факт</span><span>Прирост к предыдущему году, %</span></div>${r.slice(0,3).map((v,j)=>`<div class="plotline"><div>${['Реальный ВВП','Промышленность','Сельское хозяйство'][j]}</div><div class="plotbars">${[v.forecast,v.fact].map((n,b)=>`<div class="pbar ${b?'fact':''} ${n<0?'minus':''}" style="left:${41+Math.min(n,0)*9}%;width:${Math.abs(n)*9}%"><i class="plot-fill" aria-hidden="true"></i><b>${signed(n,1)}</b></div>`).join('')}</div></div>`).join('')}</div>
  <div class="table-wrap"><table class="numbers forecast"><caption>Отклонение равно факту минус прогноз. Нажмите на название показателя, чтобы прочитать пояснение.</caption><thead><tr><th>Показатель</th><th>Прогноз</th><th>Факт</th><th>Отклонение</th></tr></thead><tbody>${r.map((v,j)=>`<tr><th><details><summary>${esc(v.name)} ${ic('caret',16)}</summary><p>${esc(v.comment)} ${cite(1,v.refs)}</p></details></th><td>${num(v.forecast,j>=4?2:1)} ${v.unit}</td><td>${num(v.fact,j>=4?2:1)} ${v.unit}</td><td>${signed(v.fact-v.forecast,j>=4?2:1)} ${j<3?'п. п.':v.unit}</td></tr>`).join('')}</tbody></table></div>
  ${forecastCheck(y,r)}<div class="textblock"><h2>Где прогноз разошёлся с фактом</h2><p>${y===2024?'Прогноз предполагал, что производство сельхозпродукции вырастет на 2,3 %. По уточнённым данным оно сократилось на 3,3 %. Разница составила 5,6 процентного пункта.':'Реальный ВВП прибавил 0,7 % при ожидаемом росте на 3 %. У промышленности ошибка прогноза составила всего 0,3 процентного пункта.'} ${cite(1,y===2024?[1,4,12]:[0,3,19])}</p>
  <div class="formula">Средняя абсолютная ошибка по трём темпам прироста<strong>(${r.slice(0,3).map(t=>num(Math.abs(t.fact-t.forecast),1)).join(' + ')}) / 3 = ${num(r.slice(0,3).reduce((s,t)=>s+Math.abs(t.fact-t.forecast),0)/3)} п. п.</strong></div>
@@ -311,8 +344,8 @@ function ganttBody(){
  const a=D[3],g=a.rows[state.gantt]
  return `<div class="g-key">${Object.entries(glabel).map(([k,t])=>`<span><i class="${k}"></i>${t}</span>`).join('')}</div>
  <div class="table-wrap calendar" tabindex="0" aria-label="График по годам, прокрутите вправо для просмотра всего периода"><table><thead><tr><th>Документ</th>${gyears.map(y=>`<th class="${y===2032?'focusyear':''}">${y}</th>`).join('')}</tr></thead><tbody>
- ${a.rows.map((v,i)=>`<tr class="${i===state.gantt?'selrow':''}"><th><button data-act="gantt" data-v="${i}" aria-pressed="${i===state.gantt}">${v.name}</button></th>${gyears.map(y=>{const e=v.events.find(v=>v.start<=y&&v.end>=y);return `<td class="${y===2032?'focusyear':''}">${e?`<button tabindex="-1" data-act="gantt" data-v="${i}" title="${y} · ${esc(e.label)}" aria-label="${y} · ${esc(e.label)}" class="gbar ${e.kind} ${e.start===y?'start':''} ${e.end===y?'end':''}">${({prep:'П',review:'А',optional:'У'})[e.kind]||''}</button>`:''}</td>`}).join('')}</tr>`).join('')}</tbody></table></div>
- <div class="g-detail"><div><h3>${g.name}</h3><p>${esc(g.description)} ${cite(3,g.refs)}</p></div><ol>${g.events.map(v=>`<li><strong>${v.start}${v.end!==v.start?'–'+v.end:''}</strong><span>${esc(v.label)}</span></li>`).join('')}</ol></div>`
+ ${a.rows.map((v,i)=>`<tr class="${i===state.gantt?'selrow':''}"><th><button data-act="gantt" data-v="${i}" aria-controls="gantt-result" aria-pressed="${i===state.gantt}">${v.name}</button></th>${gyears.map(y=>{const e=v.events.find(v=>v.start<=y&&v.end>=y);return `<td class="${y===2032?'focusyear':''}">${e?`<button tabindex="-1" data-act="gantt" data-v="${i}" title="${y} · ${esc(e.label)}" aria-label="${y} · ${esc(e.label)}" class="gbar ${e.kind} ${e.start===y?'start':''} ${e.end===y?'end':''}">${({prep:'П',review:'А',optional:'У'})[e.kind]||''}</button>`:''}</td>`}).join('')}</tr>`).join('')}</tbody></table></div>
+ <div class="g-detail" id="gantt-result"><div><h3>${g.name}</h3><p>${esc(g.description)} ${cite(3,g.refs)}</p></div><ol>${g.events.map(v=>`<li><strong>${v.start}${v.end!==v.start?'–'+v.end:''}</strong><span>${esc(v.label)}</span></li>`).join('')}</ol></div>`
 }
 function documentMatrix(){
  const names=['Долгосрочный прогноз СЭР','Следующий выпуск прогноза СЭР','Стратегия','Бюджетный прогноз','Следующий бюджетный прогноз','Среднесрочный прогноз СЭР','План реализации стратегии','Государственные программы','Схема области','Межрегиональная схема']
@@ -324,7 +357,7 @@ const calendarPage=()=>paper(3,`<section><h2>Календарь на 2026–2038
 const formShort=['ОЭЗ','ТОР','Кластер','Индустриальный парк','Технопарк','Наукоград','ИНТЦ']
 function formBody(){
  const t=D[5].rows,sel=state.forms
- return `<div class="compare">${sel.map((j,i)=>{const a=t[j];return `<div>${pick('Форма '+(i+1),t.map((v,n)=>[n,formShort[n]]),j,'f'+i)}<h3>${a.name}</h3><p>${esc(a.definition)}</p><h4>Сколько в России</h4><p>${esc(a.count)}</p><h4>Какие меры доступны</h4><p>${esc(a.tools)}</p><h4>Пример применения</h4><p>${esc(a.example)}</p><p class="small">Источники ${cite(5,a.refs)}</p></div>`}).join('')}</div>`
+ return `<div class="compare">${sel.map((j,i)=>{const a=t[j];return `<div>${pick(i?'С чем сравнить':'Что сравнить',t.map((v,n)=>[n,formShort[n]]),j,'f'+i)}<h3>${a.name}</h3><p>${esc(a.definition)}</p><h4>Сколько в России</h4><p>${esc(a.count)}</p><h4>Какие меры доступны</h4><p>${esc(a.tools)}</p><h4>Пример применения</h4><p>${esc(a.example)}</p><p class="small">Источники ${cite(5,a.refs)}</p></div>`}).join('')}</div>`
 }
 function parkProof(){
  const parks=D[5].parks
@@ -391,13 +424,13 @@ function questionsOf(i) {
 }
 function seminarPage(){
  return `<article class="wrap paper seminar">
- <div class="qa-intro"><div><h1>К семинару</h1><p>Пять презентаций по четыре слайда и 60 вопросов с ответами. Из каждого ответа можно перейти к нужной странице работы.</p><a class="qa-overview" href="#/show/1">${ic('play',16)} Краткий обзор пяти работ</a></div>
- <div class="qa-buttons"><a class="btn primary" href="#/presentations">${ic('book',19)} Пять презентаций</a>${seminarFile()}</div></div>
- <div class="qa-tools">
+ <div class="qa-intro"><div><h1>К семинару</h1><p>Пять презентаций по четыре слайда и 60 вопросов с ответами. Из каждого ответа можно перейти к нужной странице работы.</p><a class="qa-overview" href="#/show/1">${ic('play',16)} Обзор всех работ за пять слайдов</a></div>
+ <div class="qa-buttons"><a class="btn primary" href="#/presentations">${ic('play',18)} Смотреть презентации</a>${seminarFile()}</div></div>
+ <div class="qa-tools" id="question-tools">
  <h2>Вопросы и ответы</h2>
  <label class="qa-search">${ic('search',22)}<input type="search" id="qa-search" aria-label="Поиск по вопросам и ответам" placeholder="Например, приёмка или ВРП" autocomplete="off"></label>
  <div class="qa-topics" role="group" aria-label="Выбрать работу">${seminarTitles.map((t,i)=>`<button data-topic="${i}" aria-pressed="false">${t}</button>`).join('')}</div>
- <div class="qa-state"><span role="status" id="qa-count"></span><button type="button" class="qa-expand">Раскрыть ответы</button></div>
+ <div class="qa-state"><span role="status" id="qa-count"></span><button type="button" class="qa-clear" hidden>Сбросить фильтры</button><button type="button" class="qa-expand">Раскрыть все ответы</button></div>
  </div>
  <div class="qa-none" hidden><p>По этому запросу вопросов нет. Попробуйте другое слово или поищите во всех работах.</p><button class="btn light" type="button" id="qa-reset">Показать все вопросы</button></div>
  ${[1,2,3,4,5].map(questionsOf).join('')}
@@ -414,9 +447,11 @@ function mountQuestions(initial,question) {
    return {el,t:qaFold([titles[id],v.group,v.q,v.a].join(' '))}
   })}))}
  })
- const label=()=>{expand.textContent=shown.every(el=>el.open)?'Свернуть ответы':'Раскрыть ответы'}
+ const label=()=>{expand.textContent=shown.every(el=>el.open)?'Свернуть ответы':'Раскрыть все ответы'}
  const save=()=>replaceRoute('seminar'+(topic?'/'+topic:''))
  function refresh(){
+  const tools=root.querySelector('.qa-tools')
+  const pinned=tools.getBoundingClientRect().top<=1
   const words=qaFold(query.value).split(' ').filter(Boolean)
   buttons.forEach(b=>b.setAttribute('aria-pressed',+b.dataset.topic===topic))
   shown=[]
@@ -435,26 +470,42 @@ function mountQuestions(initial,question) {
   count.textContent='Найдено '+shown.length+' из 60'
   $('.qa-none').hidden=shown.length!==0
   expand.hidden=shown.length===0
+  $('.qa-clear').hidden=!(topic||query.value)
+  if(pinned)atlasUI.pinTools(tools)
   label()
  }
  query.addEventListener('input',()=>{if(route()[2])save();refresh()})
  buttons.forEach(b=>b.addEventListener('click',()=>{topic=+b.dataset.topic;save();refresh()}))
+ $('.qa-clear').addEventListener('click',()=>$('#qa-reset').click())
  $('#qa-reset').addEventListener('click',()=>{topic=0;query.value='';save();refresh();query.focus()})
  expand.addEventListener('click',()=>{const open=!shown.every(el=>el.open);shown.forEach(el=>el.open=open);label()})
  root.addEventListener('toggle',label,true)
  refresh()
  const target=topic&&question?document.getElementById('q-'+topic+'-'+question):null
- if(topic&&!target)requestAnimationFrame(()=>{if(root.isConnected)root.querySelector('.qa-tools').scrollIntoView({block:'start',behavior:'instant'})})
+ if(topic&&!target)requestAnimationFrame(()=>{if(root.isConnected)atlasUI.pinTools(root.querySelector('.qa-tools'))})
  if(target){
   target.open=true
-  requestAnimationFrame(()=>{if(target.isConnected)goToBlock(target)})
+  requestAnimationFrame(()=>{if(target.isConnected)goToBlock(target,true)})
  }
 }
 
-function filesPage(){return `<div class="wrap paper"><h1>Файлы работ</h1>${credits('work-credits','Авторы')}<p class="lead">В таблицах сохранены формулы и исходные числа. Тексты и схему можно редактировать. Для просмотра и печати у каждой работы есть версия в PDF.</p><div class="filelist">${titles.slice(1).map((t,j)=>`<div><a href="${artlink(j+1)}"><span class="ix">${I(j+1)}</span>${t}</a>${downloads(j+1)}</div>`).join('')}</div><a class="btn primary" download href="files/atlas.zip">${ic('download')} Скачать все работы одним архивом</a><div class="guide-download">${seminarFile()}<a class="seminar-link" href="#/seminar">60 вопросов к семинару ${ic('arrow',18)}</a></div><section><h2>Презентации по пяти работам</h2>${deckShelf()}</section><section><h2>Исходные данные для проверки</h2><p>В каждой строке есть территория, отрасль, абсолютные суммы, численность населения, две оценки доли и оба рассчитанных коэффициента. Для сравнения регионов СФО взяты десять субъектов одного состава.</p>
+function filesPage(){return `<div class="wrap paper file-page">
+ <div class="file-intro"><div><h1>Файлы работ</h1>${credits('work-credits','Авторы')}</div>
+ <a class="btn primary bundle" download="Атлас_Сибири_пять_работ.zip" href="files/atlas.zip">${ic('download',21)} Скачать пять работ <span>ZIP · 1,2 МБ</span></a></div>
+ <p class="lead">В архиве три таблицы Excel с формулами, два документа Word и пять PDF для печати.</p>
+ <nav class="file-nav" aria-label="Разделы загрузок"><button data-jump="works-list">Работы</button><button data-jump="file-slides">Презентации</button><button data-jump="file-study">К семинару</button><button data-jump="file-data">Данные и источники</button></nav>
+ <div class="filelist" id="works-list">${titles.slice(1).map((t,j)=>`<div><a href="${artlink(j+1)}"><span class="ix">${I(j+1)}</span><span>${t}</span>${ic('arrow',17)}</a>${downloads(j+1)}</div>`).join('')}</div>
+ <section id="file-slides"><h2>Презентации</h2>${deckShelf()}</section>
+ <section id="file-study"><h2>К семинару</h2><div class="guide-download">${seminarFile()}<a class="seminar-link" href="#/seminar">60 вопросов с ответами ${ic('arrow',18)}</a></div></section>
+ <section id="file-data"><h2>Данные и источники</h2><p>В таблицах Росстата можно сверить численность населения, добавленную стоимость и оба коэффициента по десяти регионам СФО. Данные и реестры скачиваются в формате CSV.</p>
  <div class="csv-row">${[2005,2024].map(y=>`<a class="btn light" href="files/rosstat-${y}.csv" download>${ic('download',18)} Росстат, ${y} год</a>`).join('')}<a class="btn light" href="files/gisp-check.csv" download>${ic("download",18)} Реестры ГИСП</a><a class="btn light" href="files/sources.csv" download>${ic("download",18)} Все источники</a></div></section></div>`}
-function sourcesPage(){return `<div class="wrap paper"><h1>Источники и методика</h1><p class="lead">В списке ${D.slice(1).reduce((a,t)=>a+t.sources.length,0)} позиций. Номера совпадают со списками в работах. Выберите задание или найдите таблицу, ведомство, номер закона. Название открывает первоисточник.</p>
- <div class="source-download"><a class="btn light" href="files/sources.csv" download>${ic('download')} Скачать реестр источников</a><a href="#/regions/54/2024/7">Пример проверки расчёта ${ic('arrow',18)}</a></div><label class="search">${ic('search',23)}<input type="search" placeholder="Например, Росстат или 172-ФЗ" aria-label="Найти источник"></label><div class="case-pick filter-work" aria-label="Отбор по заданию">${['Прогноз','Дерево целей','График','Регионы','Меры поддержки'].map((l,i)=>`<button aria-pressed="false" data-filterwork="${i+1}">${I(i+1)} · ${l}</button>`).join('')}</div><p class="small" id="matches" aria-live="polite"></p>
+function sourcesPage(){return `<div class="wrap paper source-page">
+ <h1>Источники и методика</h1><p class="lead">Номера источников совпадают со ссылками в работах. Нажмите на название, чтобы открыть публикацию ведомства или исходную таблицу.</p>
+ <div class="source-download"><a class="btn light" href="files/sources.csv" download>${ic('download')} Скачать список в CSV</a><a href="#/regions/54/2024/7/calc">Пример проверки расчёта ${ic('arrow',18)}</a></div>
+ <div class="source-tools" id="source-tools"><div class="find-line"><label class="search">${ic('search',22)}<input type="search" placeholder="Росстат, 172-ФЗ, номер таблицы…" aria-label="Найти источник" autocomplete="off"></label>
+ <span class="small" id="matches" aria-live="polite"></span><button data-ui="reset-sources" hidden>Сбросить фильтры</button></div>
+ <div class="case-pick filter-work" role="group" aria-label="Отбор по заданию">${seminarTitles.map((l,i)=>`<button aria-pressed="${!i}" data-filterwork="${i}">${i?I(i)+' · ':''}${l}</button>`).join('')}</div></div>
+ <div id="no-references" hidden><h2>Источников по запросу нет</h2><p>Попробуйте сократить запрос или выбрать все работы.</p><button class="btn light" data-ui="reset-sources">Показать все источники</button></div>
  ${titles.slice(1).map((t,j)=>`<section class="srcblock" data-work="${j+1}"><h2><a href="${artlink(j+1)}">${I(j+1)}. ${t} ${ic('arrow',22)}</a></h2>${sourceList(j+1)}</section>`).join('')}
  <section class="textblock"><h2>Карта и оформление</h2><p>Границы десяти регионов упрощены для показа. Источник геометрии — <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© участники OpenStreetMap, ODbL</a>, GIS-Lab, <a href="https://github.com/codeforgermany/click_that_hood/blob/main/public/data/russia.geojson" target="_blank" rel="noopener">Click That ’Hood</a>. <a href="assets/map-license.txt">Лицензия проекта</a>. Значения на карте рассчитаны по данным Росстата.</p><p>Шрифт Google Sans с кириллицей. <a href="assets/OFL.txt">Лицензия на шрифт</a>. Данные и правовые источники проверены 20–21 декабря 2026 года.</p></section></div>`}
 
@@ -494,6 +545,7 @@ function render(){
  if(page!=='presentations')window.atlasReader?.leave()
  if(!show&&page!=='presentations'&&document.fullscreenElement)document.exitFullscreen().catch(()=>{})
  if(!show)shared(page)
+ document.body.dataset.section=page
  if(page==='regions'){
   state.yearNote='';state.reg=valid(p,A.keys.slice(1),'54');state.year=valid(+q,[2005,2024],2024)
   state.ind=clip(r,A[state.year].labels.length-1,7)
@@ -511,6 +563,7 @@ function render(){
  document.title=({seminar:'К семинару',presentations:'Презентации',show:'Краткий обзор · '+state.slide+'/5',files:'Файлы работ',sources:'Источники',home:'Как развивается регион'}[page]||titles[pages.indexOf(page)])+' · Атлас Сибири'
  window.scrollTo(0,0);m.focus({preventScroll:true});lastPage=page;motionAtRoute(page,prev,lastSlide)
  if(page==='presentations')window.atlasReader?.mount()
+ atlasUI.mount(page,prev)
 }
 function replaceRoute(path){
  try{history.replaceState(null,'','#/'+path)}catch(e){if(location.hash!=='#/'+path)location.hash='/'+path}
@@ -520,6 +573,7 @@ function selectAction(act,v,el){
  let container=$('#interactive'),fn,hash,focusSelector=`[data-act="${act}"][data-v="${v}"],[data-pick="${act}"]`
  switch(act){
  case 'hy':case 'map':
+  if(act==='hy'&&state.hy===+v||act==='map'&&state.home===v)return
   if(act==='hy')state.hy=+v;else state.home=v
   container=$('.map-panel');fn=mapView;hash='home/'+state.home+'/'+state.hy
   if(act==='map')focusSelector='[data-pick="map"]'
@@ -538,14 +592,14 @@ function selectAction(act,v,el){
  case 'gantt':state.gantt=+v;fn=ganttBody;hash='calendar/'+v;break
  case 'park':{
  const [n,pg,t]=D[5].parks[+v]
- document.querySelectorAll('.park-grid button').forEach(b=>b.setAttribute('aria-pressed',String(b===el)))
+ document.querySelectorAll('.park-grid button').forEach(b=>{b.setAttribute('aria-pressed',String(b===el));b.tabIndex=b===el?0:-1})
  $('#park-status').textContent=`Карточка № ${n}, с. ${pg}. ${t==='нет'?'В поле «Статус парка» нет значения.':t==='Действует'?'Парк действует.':'Парк создаётся.'}`
  return}
  case 'openform':case 'f0':case 'f1':{
   const side=act==='f1'?1:0
   if(state.forms[1-side]===+v)state.forms[1-side]=state.forms[side]
   state.forms[side]=+v;fn=formBody;hash='support/'+state.forms.join('/');break}
- case 'sources':{const t=$('.paper > details.refs');if(t){t.open=true;t.scrollIntoView({block:'start',behavior:reduced()?'instant':'smooth'});t.querySelector('summary').focus({preventScroll:true})}return}
+ case 'sources':{const t=$('.paper > details.refs');if(t)goToBlock(t);return}
  case 'theme':window.toggleTheme();return
  case 'menu':{const menu=$('#mobile-menu');menu.hidden=!menu.hidden;el.setAttribute('aria-expanded',!menu.hidden);el.innerHTML=ic(menu.hidden?'menu':'close');return}
  case 'slide':goSlide(+v);return
@@ -558,13 +612,21 @@ function selectAction(act,v,el){
  }
  if(container&&fn){
   const before=trackBefore(container),opened=[...container.querySelectorAll('details')].map(e=>[...e.classList].join('.')+'|'+e.querySelector('summary')?.innerText).filter((t,j)=>container.querySelectorAll('details')[j].open)
-  container.innerHTML=fn();replaceRoute(hash)
+  if(act==='hy'||act==='map')refreshMap(container)
+  else container.innerHTML=fn()
+  replaceRoute(hash)
   container.querySelectorAll('details').forEach(t=>{if(opened.includes([...t.classList].join('.')+'|'+t.querySelector('summary')?.innerText))t.open=true})
   trackAfter(container,before,act)
+  atlasUI.update(act,container)
   if(act==='gantt')$('.calendar').scrollLeft=scroll
-  if(matchMedia('(max-width:680px)').matches&&['tree','gantt'].includes(act)){
+  if(['tree','gantt'].includes(act)){
    const target=$(act==='tree'?'.branch-detail':'.g-detail')
-   if(target.getBoundingClientRect().top>innerHeight*.83)target.scrollIntoView({block:'start',behavior:reduced()?'instant':'smooth'})
+   if(target.getBoundingClientRect().top>innerHeight*.76){
+    const sel=container.querySelector('[data-act="'+act+'"][aria-pressed=true]')
+    const anchor=act==='tree'?container.querySelector('.branches'):sel.closest('tr')
+    const y=Math.min(target.getBoundingClientRect().top-innerHeight*.56,anchor.getBoundingClientRect().top-105)
+    if(y>0)window.scrollBy({top:y,behavior:reduced()?'instant':'smooth'})
+   }
   }
   if(act==='row'||act==='openform'){container.scrollIntoView({block:'start',behavior:reduced()?'instant':'smooth'});container.querySelector('select')?.focus({preventScroll:true})}
   else if(wasKeyboard)container.querySelector(focusSelector)?.focus({preventScroll:true})
@@ -572,21 +634,12 @@ function selectAction(act,v,el){
 }
 function goSlide(step){const n=state.slide+step;if(n<1)return;location.hash=n>5?'/seminar':'/show/'+n}
 const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches
-function toast(t){const s=$('#status');s.textContent=t;setTimeout(()=>s.textContent='',3600)}
+function toast(t){atlasUI.notice(t)}
 document.addEventListener('change',e=>{const el=e.target.closest('select[data-pick]');if(el)selectAction(el.dataset.pick,el.value,el)})
 document.addEventListener('click',e=>{
  const el=e.target.closest('[data-act]')
  if(el){selectAction(el.dataset.act,el.dataset.v,el);return}
  const row=e.target.closest('tr[data-row]');if(row)selectAction('row',row.dataset.row,row)
-})
-document.addEventListener('input',e=>{
- if(!e.target.matches('.search input'))return
- const selectedWork=$('[data-filterwork][aria-pressed=true]')?.dataset.filterwork
- let count=0,t=e.target.value.toLocaleLowerCase('ru-RU').replaceAll('ё','е').replace(/[‐–‑—]/g,'-').trim()
- document.querySelectorAll('.srcblock').forEach(section=>{let n=0;section.querySelectorAll('li').forEach(li=>{
-  const ok=(!selectedWork||section.dataset.work===selectedWork)&&li.dataset.filter.replaceAll('ё','е').replace(/[‐–‑—]/g,'-').includes(t);li.hidden=!ok;if(ok)n++})
-  count+=n;section.hidden=n===0})
- $('#matches').textContent=!t&&!selectedWork?'':count?'Найдено ссылок — '+count:'Совпадений нет. Попробуйте название ведомства или номер закона.'
 })
 document.addEventListener('keydown',e=>{
  if(e.key==='Escape'&&$('#mobile-menu')&&!$('#mobile-menu').hidden){$('[data-act="menu"]').click();$('[data-act="menu"]').focus();return}
@@ -599,14 +652,15 @@ document.addEventListener('keydown',e=>{
 const sweep='cubic-bezier(.16,.76,.21,1)'
 function displayMotion(node,dist=8,x=false,duration=280){
  if(!node||reduced()||!node.animate)return
+ node._motion?.cancel()
  const offset=x?`translateX(${dist}px)`:`translateY(${dist}px)`
- node.animate([{opacity:.42,transform:offset},{opacity:1,transform:'none'}],{duration,easing:sweep})
+ node._motion=node.animate([{opacity:.58,transform:offset},{opacity:1,transform:'none'}],{duration,easing:sweep})
 }
 function trackBefore(container){
  if(!container||reduced())return null
  const bars=[...container.querySelectorAll('.bars .track>i,.bars .track>b,.plotbars .pbar')]
  const selected=container.querySelector('.seg [aria-pressed=true]')
- return {bars:bars.map(b=>[b.style.width,b.style.left]),selected:selected?.getBoundingClientRect().left,chosen:[...container.querySelectorAll('.area')].map(e=>[e.dataset.v,getComputedStyle(e).fill]),opened:[...container.querySelectorAll('details')].map(d=>d.open)}
+ return {bars:bars.map(b=>[b.getBoundingClientRect().width,b.getBoundingClientRect().left]),selected:selected?.getBoundingClientRect().left}
 }
 function trackAfter(container,record,act){
  if(!container)return
@@ -614,31 +668,31 @@ function trackAfter(container,record,act){
   const selected=container.querySelector('.seg [aria-pressed=true]')
   if(selected&&record.selected!=null){
    const dx=record.selected-selected.getBoundingClientRect().left
-   if(dx&&Math.abs(dx)<120)selected.animate([{transform:'translateX('+dx+'px)'},{transform:'translateX(0)'}],{duration:270,easing:sweep})
+   if(dx&&Math.abs(dx)<120)atlasUI.moveSelection(selected,dx)
   }
   ;[...container.querySelectorAll('.bars .track>i,.bars .track>b,.plotbars .pbar')].forEach((e,i)=>{
    const prev=record.bars[i]
    if(!prev)return
-   const frame={};if(prev[0])frame.width=prev[0];if(prev[1])frame.left=prev[1]
-   if(Object.keys(frame).length)e.animate([frame,{...Object.fromEntries(Object.keys(frame).map(key=>[key,e.style[key]]))}],{duration:420,easing:sweep})
+   const box=e.getBoundingClientRect()
+   if(box.width<=0)return
+   const ratio=prev[0]/box.width,dir=prev[1]-box.left
+   if(Math.abs(ratio-1)<.001&&Math.abs(dir)<.2)return
+   if(e.matches('.pbar'))atlasUI.plotChange(e,prev,box)
+   else e.animate([{transform:'translateX('+dir+'px) scaleX('+ratio+')',transformOrigin:'left'},{transform:'none',transformOrigin:'left'}],{duration:320,easing:sweep})
   })
-  for(const [k,fill] of record.chosen){
-   const shape=container.querySelector('.area[data-v="'+k+'"]')
-   if(shape&&fill!==getComputedStyle(shape).fill)shape.animate([{fill},{fill:getComputedStyle(shape).fill}],{duration:310,easing:sweep})
-  }
   if(['reg','year','ind','row'].includes(act))displayMotion(container.querySelector('.how'),5)
   if(['f0','f1','openform'].includes(act))displayMotion(container.querySelectorAll('.compare>div')[act==='f1'?1:0]?.querySelector('h3'),6)
   if(act==='tree')displayMotion(container.querySelector('.branch-detail'),7)
   if(act==='gantt')displayMotion(container.querySelector('.g-detail'),6)
  }
 }
-function goToBlock(el){
+function goToBlock(el,direct=false){
  if(!el)return
  if(el.matches('details'))el.open=true
  const focus=el.matches('details')?el.querySelector('summary'):el
  if(!focus.matches('summary,a,button,input,select'))focus.setAttribute('tabindex','-1')
  focus.focus({preventScroll:true})
- el.scrollIntoView({block:'start',behavior:reduced()?'instant':'smooth'})
+ el.scrollIntoView({block:'start',behavior:direct||reduced()?'instant':'smooth'})
 }
 function closeHint(){document.querySelector('.source-hint')?.remove()}
 function hint(anchor){
@@ -662,7 +716,7 @@ addEventListener('scroll',closeHint,true)
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeHint()})
 document.addEventListener('click',e=>{
  const jump=e.target.closest('[data-jump]')
- if(jump){goToBlock(document.getElementById(jump.dataset.jump));return}
+ if(jump){atlasUI.jump(jump.dataset.jump);return}
  const btn=e.target.closest('[data-case]')
  if(btn){
   const n=+btn.dataset.case,root=btn.closest('.scenarios')
@@ -670,12 +724,7 @@ document.addEventListener('click',e=>{
   const target=root.querySelector('.case-answer'),tmp=document.createElement('div');tmp.innerHTML=scenario(n)
   target.innerHTML=tmp.querySelector('.case-answer').innerHTML;displayMotion(target,6)
  }
- const group=e.target.closest('[data-filterwork]')
- if(group){
-  const same=group.getAttribute('aria-pressed')==='true'
-  document.querySelectorAll('[data-filterwork]').forEach(x=>x.setAttribute('aria-pressed',x===group&&!same))
-  $('.search input').dispatchEvent(new Event('input',{bubbles:true}))
- }
+
 })
 document.addEventListener('toggle',e=>{
  if(e.target.matches?.('details[open]')&&!reduced()){
@@ -688,11 +737,13 @@ function motionAtRoute(page,prev,lastSlide){
  if(page==='show'){
   displayMotion($('.slide-inner'),prev==='show'&&state.slide<lastSlide?-24:24,true,330)
  }else if(prev&&prev!==page){
-  displayMotion(m.firstElementChild,9,false,305)
+  displayMotion(m.firstElementChild,6,false,205)
  }
- if(page==='regions'&&route()[4]==='national')requestAnimationFrame(()=>goToBlock($('#national')))
- if(page==='support'&&route()[3]==='limit')requestAnimationFrame(()=>goToBlock($('#park-limit')))
- if(page==='support'&&route()[3]==='acts')requestAnimationFrame(()=>goToBlock($('#acts')))
+ const deep=page==='regions'?({calc:'interactive',national:'national'})[route()[4]]:page==='support'?({limit:'park-limit',acts:'acts'})[route()[3]]:null
+ if(deep&&typeof deep==='string'&&!history.state?.atlas){
+  const destination=document.getElementById(deep)
+  requestAnimationFrame(()=>{if(destination?.isConnected)goToBlock(destination,true)})
+ }
 }
 
 
@@ -716,4 +767,3 @@ document.addEventListener('pointermove',ev=>{
  tip.style.left=Math.max(9,Math.min(ev.clientX-b.left+12,b.width-tip.offsetWidth-9))+'px'
  tip.style.top=Math.max(10,ev.clientY-b.top-tip.offsetHeight-11)+'px'
 })
-
